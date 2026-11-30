@@ -13,6 +13,7 @@ coverage/
 .vscode/
 .DS_Store
 Thumbs.db
+~$*.docx
 
 # Рабочая база, журналы SQLite и учётные данные клиента БД
 /backend/data/*.db
