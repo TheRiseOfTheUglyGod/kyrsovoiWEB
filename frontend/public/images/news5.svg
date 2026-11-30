@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#be123c"/><stop offset="1" stop-color="#4c0519"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/><rect x="600" y="80" width="120" height="14" rx="7" fill="#fecdd3"/><path d="M0 410 L800 410 L800 450 L0 450Z" fill="#881337"/>
+<g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="270" cy="300" r="62"/><circle cx="530" cy="300" r="62"/><path d="M270 300 L350 190 L470 190 L530 300 M350 190 L400 300 L270 300 M400 300 L470 190 M335 165 L370 165 M470 190 L455 160 L490 150"/></g>
+<text x="40" y="70" font-family="Arial,sans-serif" font-size="40" font-weight="700" fill="#fff">Ремонт и обслуживание</text></svg>
