@@ -1,5 +1,6 @@
+// Выводит состояние загрузки и сообщение об ошибке.
 export default function LoadStatus({ resource, pendingText = 'Загружаем данные…', onRetry }) {
-  if (resource.loading) return <p className="status" role="status">{pendingText}</p>
+  if (resource.status === 'loading') return <p className="status" role="status">{pendingText}</p>
   if (resource.error) return (
     <div className="status status-error">
       <p role="alert">{resource.error}</p>

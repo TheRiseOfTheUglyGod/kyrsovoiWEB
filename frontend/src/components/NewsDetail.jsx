@@ -1,16 +1,19 @@
 import { useEffect } from 'react'
 import { Link, useLocation, useOutletContext, useParams } from 'react-router-dom'
-import { NEWS_CATEGORIES } from '../config.js'
 import { formatDate } from '../utils.js'
 import LoadStatus from './LoadStatus.jsx'
-import { loadNews, useNews } from '../app/newsStore.js'
+import { useSelector } from '../app/redux.jsx'
+import { selectNewsById, selectNewsState } from '../features/news/newsSlice.js'
+import { selectCategoryById } from '../features/categories/categoriesSlice.js'
 
+// Выводит полный текст новости, выбранной по адресу.
 export default function NewsDetail() {
   const { id } = useParams()
   const { state } = useLocation()
-  const { setLastViewedId } = useOutletContext()
-  const news = useNews()
-  const item = news.data?.find((record) => String(record.id) === id)
+  const { setLastViewedId, reloadNews } = useOutletContext()
+  const news = useSelector(selectNewsState)
+  const item = useSelector(selectNewsById(id))
+  const category = useSelector(selectCategoryById(item?.categoryId))
   const viewedId = item?.id
 
   // Запоминает открытую публикацию, чтобы вывести ссылку в списке новостей.
@@ -23,14 +26,14 @@ export default function NewsDetail() {
       <Link className="text-link back-link" to={{ pathname: '/news', search: state?.newsSearch }}>
         К списку новостей
       </Link>
-      <LoadStatus resource={news} pendingText="Загружаем новость…" onRetry={loadNews} />
-      {!item && news.data && <h1>Новость не найдена</h1>}
+      <LoadStatus resource={news} pendingText="Загружаем новость…" onRetry={reloadNews} />
+      {!item && news.status === 'ready' && <h1>Новость не найдена</h1>}
       {item && (
         <>
           <article className="article">
             <header className="article-heading">
               <div className="meta">
-                <span>{NEWS_CATEGORIES[item.category]}</span>
+                {category && <span>{category.name}</span>}
                 <time dateTime={item.date}>{formatDate(item.date)}</time>
               </div>
               <h1>{item.title}</h1>
@@ -43,7 +46,7 @@ export default function NewsDetail() {
           <aside className="related" aria-labelledby="related-title">
             <h2 id="related-title">Другие новости</h2>
             <ul>
-              {news.data.filter((record) => record.id !== item.id).slice(0, 3).map((record) => (
+              {news.items.filter((record) => record.id !== item.id).slice(0, 3).map((record) => (
                 <li key={record.id}>
                   <Link to={'/news/' + record.id} state={{ newsSearch: state?.newsSearch }}>{record.title}</Link>
                 </li>

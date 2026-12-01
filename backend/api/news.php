@@ -5,11 +5,12 @@ require_once dirname(__DIR__) . '/club-http.php';
 require_once dirname(__DIR__) . '/club-db.php';
 
 const CLUB_NEWS_SELECT = "
-    SELECT n.id, n.title, n.news_date AS date, n.category, n.image_id AS imageId,
+    SELECT n.id, n.title, n.news_date AS date, c.code AS category, n.category_id AS categoryId, n.image_id AS imageId,
            i.path AS image, i.alt_text AS imageAlt, n.short_text AS shortText,
            n.full_text AS fullText
     FROM club_news n
     JOIN site_sections s ON s.id = n.section_id
+    JOIN categories c ON c.id = n.category_id
     LEFT JOIN site_images i ON i.id = n.image_id
     WHERE s.slug = 'news'
 ";
@@ -56,8 +57,19 @@ function club_news_fields(PDO $pdo, array $input): array
         throw new ClubApiError(422, 'Укажите существующую дату в формате YYYY-MM-DD');
     }
 
-    $category = $input['category'] ?? null;
-    if (!in_array($category, CLUB_NEWS_CATEGORIES, true)) {
+    $categoryId = $input['categoryId'] ?? null;
+    $legacyCode = $input['category'] ?? null;
+    if (is_int($categoryId) && $categoryId > 0) {
+        $categoryQuery = $pdo->prepare("SELECT id FROM categories WHERE id = :value AND (scope = 'news' OR scope IS NULL)");
+        $categoryQuery->execute(['value' => $categoryId]);
+    } elseif (!array_key_exists('categoryId', $input) && is_string($legacyCode)) {
+        $categoryQuery = $pdo->prepare("SELECT id FROM categories WHERE scope = 'news' AND code = :value");
+        $categoryQuery->execute(['value' => $legacyCode]);
+    } else {
+        throw new ClubApiError(422, 'Выберите допустимую категорию');
+    }
+    $categoryId = $categoryQuery->fetchColumn();
+    if ($categoryId === false) {
         throw new ClubApiError(422, 'Выберите допустимую категорию');
     }
 
@@ -73,7 +85,7 @@ function club_news_fields(PDO $pdo, array $input): array
         }
     }
 
-    return compact('title', 'shortText', 'fullText', 'date', 'category', 'imageId');
+    return compact('title', 'shortText', 'fullText', 'date', 'categoryId', 'imageId');
 }
 
 /** Сохраняет новость и возвращает запись из той же транзакции. */
@@ -83,16 +95,16 @@ function club_save_news(PDO $pdo, array $fields, ?int $id): array
     try {
         if ($id === null) {
             $query = $pdo->prepare(
-                "INSERT INTO club_news (section_id, image_id, title, news_date, category, short_text, full_text)
+                "INSERT INTO club_news (section_id, image_id, title, news_date, category_id, short_text, full_text)
                  VALUES ((SELECT id FROM site_sections WHERE slug = 'news'),
-                         :imageId, :title, :date, :category, :shortText, :fullText)"
+                         :imageId, :title, :date, :categoryId, :shortText, :fullText)"
             );
             $query->execute($fields);
             $id = (int) $pdo->lastInsertId();
         } else {
             $query = $pdo->prepare(
                 "UPDATE club_news SET image_id = :imageId, title = :title, news_date = :date,
-                     category = :category, short_text = :shortText, full_text = :fullText
+                     category_id = :categoryId, short_text = :shortText, full_text = :fullText
                  WHERE id = :id AND section_id = (SELECT id FROM site_sections WHERE slug = 'news')"
             );
             $query->execute([...$fields, 'id' => $id]);
@@ -120,6 +132,7 @@ function club_delete_news(PDO $pdo, int $id): void
     }
 }
 
+// Выбирает операцию с новостями по методу HTTP.
 club_api(['GET', 'POST', 'PUT', 'DELETE'], static function (string $method): never {
     $pdo = club_pdo();
     if ($method === 'GET') {

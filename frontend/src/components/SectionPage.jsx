@@ -1,13 +1,14 @@
-import { Link } from 'react-router-dom'
-import { SECTIONS_URL } from '../config.js'
-import useApiResource from '../useApiResource.js'
+import { Link, useOutletContext } from 'react-router-dom'
 import LoadStatus from './LoadStatus.jsx'
 
+// Выводит текстовые блоки текущего раздела.
 export default function SectionPage({ slug }) {
-  const resource = useApiResource(SECTIONS_URL + '?slug=' + slug)
-  const section = resource.data
+  const { sections } = useOutletContext()
+  const section = sections.items.find((item) => item.slug === slug)
 
-  if (!section) return <LoadStatus resource={resource} />
+  if (!section) return sections.status === 'ready'
+    ? <h1>Раздел не найден</h1>
+    : <LoadStatus resource={sections} />
 
   const intro = section.blocks.find((block) => block.key === 'intro')
   return (
@@ -17,7 +18,7 @@ export default function SectionPage({ slug }) {
         {intro && <p>{intro.body}</p>}
       </header>
       {/* Один шаблон выводит текстовые блоки и, при наличии, изображения раздела. */}
-      <div className={slug === 'routes' ? 'route-list' : 'tile-grid'}>
+      <div className="tile-grid">
         {section.blocks.filter(({ key }) => key !== 'intro').map(({ key, title, body }) => (
           <section className="content-card" key={key}>
             <h2>{title}</h2>

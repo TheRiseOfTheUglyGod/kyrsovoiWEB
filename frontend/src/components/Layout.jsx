@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useMatch } from 'react-router-dom'
-import { SECTIONS_URL, sectionPath } from '../config.js'
-import { loadNews, useNews } from '../app/newsStore.js'
-import useApiResource from '../useApiResource.js'
+import { sectionPath } from '../config.js'
+import { useSelector } from '../app/redux.jsx'
+import { selectNewsById } from '../features/news/newsSlice.js'
+import { selectRoutesById } from '../features/routes/routesSlice.js'
 import LoadStatus from './LoadStatus.jsx'
 
 // Читает последнее выбранное оформление, если браузер разрешает localStorage.
@@ -14,23 +15,20 @@ function readTheme() {
   }
 }
 
-export default function Layout() {
-  const menu = useApiResource(SECTIONS_URL)
-  const news = useNews()
+// Выводит общую шапку, меню, текущую страницу и подвал.
+export default function Layout({ sections, reloadNews }) {
   const [theme, setTheme] = useState(readTheme)
   const [lastViewedId, setLastViewedId] = useState(null)
   const { pathname } = useLocation()
   const articleRoute = useMatch('/news/:id')
+  const routeMatch = useMatch('/routes/:id')
 
-  const activePage = menu.data?.find((section) => sectionPath(section.slug) === pathname)
-  const article = news.data?.find((item) => String(item.id) === articleRoute?.params.id)
-  const pageTitle = article?.title || activePage?.title ||
+  const activePage = sections.items.find((section) => sectionPath(section.slug) === pathname)
+  const article = useSelector(selectNewsById(articleRoute?.params.id))
+  const route = useSelector(selectRoutesById(routeMatch?.params.id))
+  const pageTitle = article?.title || route?.title || activePage?.title ||
     (pathname === '/editor/news' ? 'Редактор новостей' : null) ||
     (articleRoute ? 'Новость' : null)
-
-  useEffect(() => {
-    loadNews()
-  }, [])
 
   // Меняет палитру страницы и запоминает выбор для следующего открытия.
   useLayoutEffect(() => {
@@ -47,9 +45,15 @@ export default function Layout() {
     document.title = pageTitle ? pageTitle + ' · Велоклуб' : 'Велоклуб'
   }, [pageTitle])
 
+  // При переходе на другую страницу возвращает прокрутку к её началу.
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+
+  // Переключает светлое и тёмное оформление.
+  function toggleTheme() {
+    setTheme((current) => current === 'dark' ? 'light' : 'dark')
+  }
 
   return (
     <div className="site">
@@ -62,25 +66,25 @@ export default function Layout() {
             Велоклуб
           </Link>
           <nav aria-label="Разделы сайта">
-            {menu.data ? (
+            {sections.status === 'ready' ? (
               <ul className="site-nav">
-                {menu.data.map(({ slug, title }) => (
+                {sections.items.map(({ slug, title }) => (
                   <li key={slug}>
-                    <NavLink to={sectionPath(slug)} end={slug !== 'news'}>{title}</NavLink>
+                    <NavLink to={sectionPath(slug)} end={slug !== 'news' && slug !== 'routes'}>{title}</NavLink>
                   </li>
                 ))}
               </ul>
-            ) : <LoadStatus resource={menu} pendingText="Загружаем меню…" />}
+            ) : <LoadStatus resource={sections} pendingText="Загружаем меню…" />}
           </nav>
           <button type="button" className="theme-toggle" aria-pressed={theme === 'dark'}
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+            onClick={toggleTheme}>
             Тёмная тема
           </button>
         </div>
       </header>
       <main id="main-content" className="wrap main-content" tabIndex={-1}>
         {/* Страницы берут новости из Redux, а контекст хранит последний просмотр. */}
-        <Outlet context={{ lastViewedId, setLastViewedId }} />
+        <Outlet context={{ sections, lastViewedId, setLastViewedId, reloadNews }} />
       </main>
       <footer className="site-footer">
         <div className="wrap footer-inner">

@@ -3,16 +3,14 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
 
-const CLUB_NEWS_CATEGORIES = ['rides', 'training', 'education', 'maintenance'];
-
-/** Проверяет отметку о выполненной миграции в SQLite. */
-function club_is_initialized(PDO $pdo): bool
+/** Читает номер последней миграции из SQLite. */
+function club_schema_version(PDO $pdo): int
 {
     $table = $pdo->query(
         "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'club_migrations'"
     )->fetchColumn();
 
-    return $table !== false && $pdo->query('SELECT 1 FROM club_migrations WHERE version = 1')->fetchColumn() !== false;
+    return $table === false ? 0 : (int) $pdo->query('SELECT MAX(version) FROM club_migrations')->fetchColumn();
 }
 
 /** Читает SQL из файла миграции и выполняет его внутри текущей транзакции. */
@@ -33,32 +31,23 @@ function club_import_news(PDO $pdo): void
         throw new RuntimeException('Не удалось прочитать исходные новости');
     }
     $items = json_decode($source, true, 512, JSON_THROW_ON_ERROR);
-    $categories = [
-        1 => 'rides',
-        2 => 'training',
-        3 => 'rides',
-        4 => 'education',
-        5 => 'maintenance',
-    ];
-    if (!is_array($items) || !array_is_list($items) || count($items) !== count($categories)) {
+    if (!is_array($items) || !array_is_list($items) || $items === []) {
         throw new RuntimeException('Неверный состав исходных новостей');
     }
     $insert = $pdo->prepare(
-        "INSERT INTO club_news (id, section_id, image_id, title, news_date, category, short_text, full_text)
-         SELECT :id, s.id, i.id, :title, :date, :category, :shortText, :fullText
+        "INSERT INTO club_news (id, section_id, image_id, title, news_date, category_id, short_text, full_text)
+         SELECT :id, s.id, i.id, :title, :date, c.id, :shortText, :fullText
          FROM site_sections s CROSS JOIN site_images i
+         JOIN categories c ON c.scope = 'news' AND c.code = :category
          WHERE s.slug = 'news' AND i.path = :image"
     );
     foreach ($items as $item) {
         $id = (int) $item['id'];
-        if (!isset($categories[$id])) {
-            throw new RuntimeException('Неизвестный идентификатор исходной новости');
-        }
         $insert->execute([
             'id' => $id,
             'title' => $item['title'],
             'date' => $item['date'],
-            'category' => $categories[$id],
+            'category' => $item['category'],
             'shortText' => $item['shortText'],
             'fullText' => $item['fullText'],
             'image' => $item['image'],
@@ -73,19 +62,30 @@ function club_import_news(PDO $pdo): void
 function club_pdo(): PDO
 {
     $pdo = mivlgu_pdo();
-    if (club_is_initialized($pdo)) {
+    if (club_schema_version($pdo) >= 2) {
         return $pdo;
     }
 
     // Блокировка записи и повторная проверка защищают от двух одновременных первых запросов.
     $pdo->exec('BEGIN IMMEDIATE');
     try {
-        if (!club_is_initialized($pdo)) {
-            club_run_sql_file($pdo, 'club-schema.sql');
-            club_run_sql_file($pdo, 'club-seed.sql');
-            club_import_news($pdo);
-            $pdo->exec('CREATE TABLE club_migrations (version INTEGER PRIMARY KEY)');
-            $pdo->exec('INSERT INTO club_migrations (version) VALUES (1)');
+        $version = club_schema_version($pdo);
+        if ($version < 2) {
+            club_run_sql_file($pdo, 'club-catalog-schema.sql');
+            if ($version === 0) {
+                club_run_sql_file($pdo, 'club-schema.sql');
+                club_run_sql_file($pdo, 'club-seed.sql');
+            }
+            club_run_sql_file($pdo, 'club-catalog-seed.sql');
+            if ($version === 0) {
+                if (!(int) $pdo->query('SELECT COUNT(*) FROM club_news')->fetchColumn()) {
+                    club_import_news($pdo);
+                }
+            } else {
+                club_run_sql_file($pdo, 'club-migrate-v2.sql');
+            }
+            $pdo->exec('CREATE TABLE IF NOT EXISTS club_migrations (version INTEGER PRIMARY KEY)');
+            $pdo->exec('INSERT INTO club_migrations (version) VALUES (2)');
         }
         $pdo->exec('COMMIT');
     } catch (Throwable $exception) {

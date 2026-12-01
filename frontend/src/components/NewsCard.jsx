@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
-import { NEWS_CATEGORIES } from '../config.js'
+import { useSelector } from '../app/redux.jsx'
+import { selectCategoryById } from '../features/categories/categoriesSlice.js'
 import { formatDate } from '../utils.js'
 
+// Выводит карточку новости и название категории из магазина.
 export default function NewsCard({ item, heading: Heading = 'h3', newsSearch }) {
+  const category = useSelector(selectCategoryById(item.categoryId))
   return (
     <article className="news-card">
       {item.image && (
@@ -10,7 +13,7 @@ export default function NewsCard({ item, heading: Heading = 'h3', newsSearch }) 
       )}
       <div className="card-content">
         <div className="meta">
-          <span>{NEWS_CATEGORIES[item.category]}</span>
+          {category && <span>{category.name}</span>}
           <time dateTime={item.date}>{formatDate(item.date)}</time>
         </div>
         <Heading className="card-title">

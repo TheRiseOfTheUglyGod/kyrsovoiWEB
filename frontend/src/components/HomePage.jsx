@@ -1,15 +1,16 @@
-import { Link } from 'react-router-dom'
-import { SECTIONS_URL } from '../config.js'
-import useApiResource from '../useApiResource.js'
+import { Link, useOutletContext } from 'react-router-dom'
 import LoadStatus from './LoadStatus.jsx'
 import NewsCard from './NewsCard.jsx'
-import { loadNews, useNews } from '../app/newsStore.js'
+import { useSelector } from '../app/redux.jsx'
+import { selectNewsState } from '../features/news/newsSlice.js'
+import { selectRoutesState } from '../features/routes/routesSlice.js'
 
+// Выводит информацию о клубе, последние новости и маршруты.
 export default function HomePage() {
-  const home = useApiResource(SECTIONS_URL + '?slug=home')
-  const routes = useApiResource(SECTIONS_URL + '?slug=routes')
-  const news = useNews()
-  const blocks = home.data?.blocks ?? []
+  const { sections, reloadNews } = useOutletContext()
+  const routes = useSelector(selectRoutesState)
+  const news = useSelector(selectNewsState)
+  const blocks = sections.items.find((item) => item.slug === 'home')?.blocks ?? []
   const intro = blocks.find((block) => block.key === 'intro')
   const latest = blocks.find((block) => block.key === 'latest')
   const routeSummary = blocks.find((block) => block.key === 'routes')
@@ -20,7 +21,7 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="home-title">
         <div className="hero-copy">
           <h1 id="home-title">Велоклуб<br /> в Муроме</h1>
-          {intro ? <p>{intro.body}</p> : <LoadStatus resource={home} />}
+          {intro ? <p>{intro.body}</p> : <LoadStatus resource={sections} />}
           <div className="hero-actions">
             <Link className="button button-primary" to="/routes">Смотреть маршруты</Link>
             <Link className="button button-outline" to="/about">О клубе</Link>
@@ -37,11 +38,11 @@ export default function HomePage() {
           <h2 id="latest-title">{latest?.title ?? 'Последние новости'}</h2>
           <Link className="text-link" to="/news">Все новости</Link>
         </div>
-        <LoadStatus resource={news} pendingText="Загружаем новости…" onRetry={loadNews} />
-        {news.data?.length === 0 && <p className="status">Публикаций пока нет.</p>}
-        {news.data && (
+        <LoadStatus resource={news} pendingText="Загружаем новости…" onRetry={reloadNews} />
+        {news.status === 'ready' && news.items.length === 0 && <p className="status">Публикаций пока нет.</p>}
+        {news.items.length > 0 && (
           <div className="tile-grid">
-            {news.data.slice(0, 3).map((item) => <NewsCard key={item.id} item={item} />)}
+            {news.items.slice(0, 3).map((item) => <NewsCard key={item.id} item={item} />)}
           </div>
         )}
       </section>
@@ -55,12 +56,12 @@ export default function HomePage() {
           <Link className="text-link" to="/routes">Все маршруты</Link>
         </div>
         <LoadStatus resource={routes} pendingText="Загружаем маршруты…" />
-        {routes.data && (
+        {routes.items.length > 0 && (
           <ul className="route-list">
-            {routes.data.blocks.map(({ key, title, body }) => (
-              <li key={key}>
-                <h3>{title}</h3>
-                <p>{body}</p>
+            {routes.items.slice(0, 3).map(({ id, title, distanceKm, startPoint }) => (
+              <li key={id}>
+                <h3><Link to={'/routes/' + id}>{title}</Link></h3>
+                <p>{distanceKm} км · Старт — {startPoint}</p>
               </li>
             ))}
           </ul>

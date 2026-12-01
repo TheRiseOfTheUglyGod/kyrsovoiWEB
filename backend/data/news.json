@@ -1,6 +1,7 @@
 [
   {
     "id": "1",
+    "category": "rides",
     "title": "Открытие сезона: клубный заезд по набережной",
     "date": "2026-04-12",
     "image": "/images/news1.svg",
@@ -9,6 +10,7 @@
   },
   {
     "id": "2",
+    "category": "training",
     "title": "Вечерние тренировки по вторникам и четвергам",
     "date": "2026-05-03",
     "image": "/images/news2.svg",
@@ -17,6 +19,7 @@
   },
   {
     "id": "3",
+    "category": "rides",
     "title": "Гонка выходного дня: 60 километров по холмам",
     "date": "2026-06-21",
     "image": "/images/news3.svg",
@@ -25,6 +28,7 @@
   },
   {
     "id": "4",
+    "category": "education",
     "title": "Школа велосипедиста: безопасность на дороге",
     "date": "2026-07-08",
     "image": "/images/news4.svg",
@@ -33,6 +37,7 @@
   },
   {
     "id": "5",
+    "category": "maintenance",
     "title": "Мастер-класс по обслуживанию велосипеда",
     "date": "2026-08-15",
     "image": "/images/news5.svg",
