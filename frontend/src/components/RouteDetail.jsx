@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { useSelector } from '../app/redux.jsx'
+import { useSelector } from 'react-redux'
 import { selectRoutesById, selectRoutesState } from '../features/routes/routesSlice.js'
 import { selectCategoryById } from '../features/categories/categoriesSlice.js'
 import LoadStatus from './LoadStatus.jsx'

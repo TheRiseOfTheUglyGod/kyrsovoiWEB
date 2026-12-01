@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link, useLocation, useOutletContext, useParams } from 'react-router-dom'
 import { formatDate } from '../utils.js'
 import LoadStatus from './LoadStatus.jsx'
-import { useSelector } from '../app/redux.jsx'
+import { useSelector } from 'react-redux'
 import { selectNewsById, selectNewsState } from '../features/news/newsSlice.js'
 import { selectCategoryById } from '../features/categories/categoriesSlice.js'
 

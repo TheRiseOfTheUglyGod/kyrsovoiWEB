@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useMatch } from 'react-router-dom'
 import { sectionPath } from '../config.js'
-import { useSelector } from '../app/redux.jsx'
+import { useSelector } from 'react-redux'
 import { selectNewsById } from '../features/news/newsSlice.js'
 import { selectRoutesById } from '../features/routes/routesSlice.js'
 import LoadStatus from './LoadStatus.jsx'

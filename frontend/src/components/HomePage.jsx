@@ -1,7 +1,7 @@
 import { Link, useOutletContext } from 'react-router-dom'
 import LoadStatus from './LoadStatus.jsx'
 import NewsCard from './NewsCard.jsx'
-import { useSelector } from '../app/redux.jsx'
+import { useSelector } from 'react-redux'
 import { selectNewsState } from '../features/news/newsSlice.js'
 import { selectRoutesState } from '../features/routes/routesSlice.js'
 

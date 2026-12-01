@@ -1,7 +1,7 @@
 import { Link, useLocation, useOutletContext, useSearchParams } from 'react-router-dom'
 import LoadStatus from './LoadStatus.jsx'
 import NewsCard from './NewsCard.jsx'
-import { useSelector } from '../app/redux.jsx'
+import { useSelector } from 'react-redux'
 import { selectNewsById, selectNewsState } from '../features/news/newsSlice.js'
 import { selectCategoriesState } from '../features/categories/categoriesSlice.js'
 

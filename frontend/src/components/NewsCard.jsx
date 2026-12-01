@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useSelector } from '../app/redux.jsx'
+import { useSelector } from 'react-redux'
 import { selectCategoryById } from '../features/categories/categoriesSlice.js'
 import { formatDate } from '../utils.js'
 

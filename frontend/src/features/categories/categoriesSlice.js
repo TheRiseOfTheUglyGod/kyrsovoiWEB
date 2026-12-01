@@ -1,23 +1,28 @@
-const initialState = { items: [], status: 'loading', error: null }
+import { createSlice } from '@reduxjs/toolkit'
 
-// Сохраняет список категорий.
-export const setCategories = (items) => ({ type: 'categories/setItems', payload: items })
+const categoriesSlice = createSlice({
+  name: 'categories',
+  initialState: { items: [], status: 'loading', error: null },
+  reducers: {
+    // Сохраняет список категорий.
+    setItems(state, action) {
+      state.items = action.payload
+      state.status = 'ready'
+      state.error = null
+    },
+    // Сохраняет сообщение об ошибке загрузки.
+    setError(state, action) {
+      state.status = 'error'
+      state.error = action.payload
+    },
+  },
+})
 
-// Сохраняет сообщение об ошибке загрузки.
-export const setCategoriesError = (error) => ({ type: 'categories/setError', payload: error })
-
-export default function categoriesReducer(state = initialState, action) {
-  switch (action.type) {
-    case 'categories/setItems':
-      return { items: action.payload, status: 'ready', error: null }
-    case 'categories/setError':
-      return { ...state, status: 'error', error: action.payload }
-    default:
-      return state
-  }
-}
+export const { setItems: setCategories, setError: setCategoriesError } = categoriesSlice.actions
 
 // Возвращают весь срез или запись по идентификатору.
 export const selectCategoriesState = (state) => state.categories
 export const selectCategoryById = (id) => (state) =>
   state.categories.items.find((item) => String(item.id) === String(id))
+
+export default categoriesSlice.reducer

@@ -1,23 +1,28 @@
-const initialState = { items: [], status: 'loading', error: null }
+import { createSlice } from '@reduxjs/toolkit'
 
-// Сохраняет список новостей.
-export const setNews = (items) => ({ type: 'news/setItems', payload: items })
+const newsSlice = createSlice({
+  name: 'news',
+  initialState: { items: [], status: 'loading', error: null },
+  reducers: {
+    // Сохраняет список новостей.
+    setItems(state, action) {
+      state.items = action.payload
+      state.status = 'ready'
+      state.error = null
+    },
+    // Сохраняет сообщение об ошибке загрузки.
+    setError(state, action) {
+      state.status = 'error'
+      state.error = action.payload
+    },
+  },
+})
 
-// Сохраняет сообщение об ошибке загрузки.
-export const setNewsError = (error) => ({ type: 'news/setError', payload: error })
-
-export default function newsReducer(state = initialState, action) {
-  switch (action.type) {
-    case 'news/setItems':
-      return { items: action.payload, status: 'ready', error: null }
-    case 'news/setError':
-      return { ...state, status: 'error', error: action.payload }
-    default:
-      return state
-  }
-}
+export const { setItems: setNews, setError: setNewsError } = newsSlice.actions
 
 // Возвращают весь срез или запись по идентификатору.
 export const selectNewsState = (state) => state.news
 export const selectNewsById = (id) => (state) =>
   state.news.items.find((item) => String(item.id) === String(id))
+
+export default newsSlice.reducer

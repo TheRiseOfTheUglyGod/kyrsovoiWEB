@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
-import { useSelector } from '../app/redux.jsx'
+import { useSelector } from 'react-redux'
 import { selectNewsState } from '../features/news/newsSlice.js'
 import { selectCategoriesState } from '../features/categories/categoriesSlice.js'
 import { formatDate } from '../utils.js'

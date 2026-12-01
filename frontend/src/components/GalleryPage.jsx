@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
-import { useSelector } from '../app/redux.jsx'
+import { useSelector } from 'react-redux'
 import { selectGalleryById, selectGalleryState } from '../features/gallery/gallerySlice.js'
 import { selectCategoriesState } from '../features/categories/categoriesSlice.js'
 import LoadStatus from './LoadStatus.jsx'
