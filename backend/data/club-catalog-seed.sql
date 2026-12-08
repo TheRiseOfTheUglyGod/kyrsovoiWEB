@@ -36,6 +36,6 @@ WITH seed(id, code, title, description) AS (VALUES
     (8, 'club-rides', 'Финиш заезда', 'Велосипедисты у финишной отметки.')
 )
 INSERT INTO gallery_images (id, category_id, title, path, description)
-SELECT seed.id, c.id, seed.title, '/images/gallery/gallery' || seed.id || '.svg', seed.description
+SELECT seed.id, c.id, seed.title, '/images/gallery/gallery' || seed.id || '.jpg', seed.description
 FROM seed JOIN categories c ON c.scope = 'gallery' AND c.code = seed.code
 WHERE NOT EXISTS (SELECT 1 FROM gallery_images);
