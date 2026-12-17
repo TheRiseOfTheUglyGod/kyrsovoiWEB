@@ -2,7 +2,8 @@ import { Link, useLocation, useOutletContext, useSearchParams } from 'react-rout
 import LoadStatus from './LoadStatus.jsx'
 import NewsCard from './NewsCard.jsx'
 import { useSelector } from 'react-redux'
-import { selectNewsById, selectNewsState } from '../features/news/newsSlice.js'
+import { selectNewsById } from '../features/news/newsSlice.js'
+import useNewsLoad from '../features/news/useNewsLoad.js'
 import { selectCategoriesState } from '../features/categories/categoriesSlice.js'
 
 // Приводит введённый текст и текст новости к одному виду для поиска.
@@ -15,7 +16,7 @@ export default function NewsList() {
   const { sections, lastViewedId, reloadNews } = useOutletContext()
   const { search } = useLocation()
   const [params, setParams] = useSearchParams()
-  const news = useSelector(selectNewsState)
+  const news = useNewsLoad()
   const categories = useSelector(selectCategoriesState)
   const options = categories.items.filter(({ scope, id }) =>
     scope === 'news' || news.items.some((item) => item.categoryId === id))

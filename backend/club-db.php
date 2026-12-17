@@ -62,7 +62,7 @@ function club_import_news(PDO $pdo): void
 function club_pdo(): PDO
 {
     $pdo = mivlgu_pdo();
-    if (club_schema_version($pdo) >= 2) {
+    if (club_schema_version($pdo) >= 3) {
         return $pdo;
     }
 
@@ -86,6 +86,10 @@ function club_pdo(): PDO
             }
             $pdo->exec('CREATE TABLE IF NOT EXISTS club_migrations (version INTEGER PRIMARY KEY)');
             $pdo->exec('INSERT INTO club_migrations (version) VALUES (2)');
+        }
+        if ($version < 3) {
+            club_run_sql_file($pdo, 'club-migrate-v3.sql');
+            $pdo->exec('INSERT INTO club_migrations (version) VALUES (3)');
         }
         $pdo->exec('COMMIT');
     } catch (Throwable $exception) {

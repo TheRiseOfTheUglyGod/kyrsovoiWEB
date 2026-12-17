@@ -1,11 +1,16 @@
 import { createSlice } from '@reduxjs/toolkit'
 
-const newsSlice = createSlice({
+export const newsSlice = createSlice({
   name: 'news',
-  initialState: { items: [], status: 'loading', error: null },
+  initialState: { items: [], status: 'idle', error: null },
   reducers: {
+    // Отмечает начало загрузки.
+    setLoading(state) {
+      state.status = 'loading'
+      state.error = null
+    },
     // Сохраняет список новостей.
-    setItems(state, action) {
+    setNews(state, action) {
       state.items = action.payload
       state.status = 'ready'
       state.error = null
@@ -18,7 +23,7 @@ const newsSlice = createSlice({
   },
 })
 
-export const { setItems: setNews, setError: setNewsError } = newsSlice.actions
+export const { setLoading, setNews, setError: setNewsError } = newsSlice.actions
 
 // Возвращают весь срез или запись по идентификатору.
 export const selectNewsState = (state) => state.news

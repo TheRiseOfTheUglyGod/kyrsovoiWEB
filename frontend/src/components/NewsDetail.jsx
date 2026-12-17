@@ -27,6 +27,7 @@ export default function NewsDetail() {
         К списку новостей
       </Link>
       <LoadStatus resource={news} pendingText="Загружаем новость…" onRetry={reloadNews} />
+      {news.status === 'idle' && <p>Откройте новость из списка, чтобы загрузить публикации.</p>}
       {!item && news.status === 'ready' && <h1>Новость не найдена</h1>}
       {item && (
         <>

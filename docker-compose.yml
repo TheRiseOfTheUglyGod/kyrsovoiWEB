@@ -18,5 +18,24 @@ services:
       TZ: Europe/Moscow
     restart: unless-stopped
 
+  json-server:
+    image: mivlgu-webdev:1.0
+    pull_policy: never
+    platform: linux/amd64
+    working_dir: /app
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        tar -xzf /bundle/dependencies.tgz -C /app
+        cp /bundle/server.cjs /bundle/db.json /app/
+        exec node /app/server.cjs
+    environment:
+      NEWS_SOURCE: http://web/api/news.php
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - ./json-server:/bundle:ro
+    restart: unless-stopped
+
 volumes:
   frontend_node_modules:

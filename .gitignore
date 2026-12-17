@@ -28,5 +28,6 @@ Thumbs.db
 *.tar
 *.tar.gz
 *.tgz
+!/json-server/dependencies.tgz
 *.zip
 *.rar

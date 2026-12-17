@@ -1,4 +1,5 @@
 // Эти адреса Vite направляет в PHP внутри учебного контейнера.
+export const NEWS_URL = '/news-data/news'
 export const API_URL = '/api/news.php'
 export const SECTIONS_URL = '/api/sections.php?include=content'
 export const IMAGES_URL = '/api/images.php'

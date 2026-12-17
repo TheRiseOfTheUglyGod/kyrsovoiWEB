@@ -3,7 +3,8 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import axios from 'axios'
 import store from './app/store.js'
 import { Provider, useDispatch, useSelector } from 'react-redux'
-import { selectNewsState, setNews, setNewsError } from './features/news/newsSlice.js'
+import { selectNewsState, setNews } from './features/news/newsSlice.js'
+import { loadNews } from './features/news/useNewsLoad.js'
 import { setRoutes, setRoutesError } from './features/routes/routesSlice.js'
 import { setGallery, setGalleryError } from './features/gallery/gallerySlice.js'
 import { setCategories, setCategoriesError } from './features/categories/categoriesSlice.js'
@@ -37,9 +38,6 @@ function AppRoutes() {
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
-    axios.get(API_URL, { signal })
-      .then(({ data }) => dispatch(setNews(data)))
-      .catch((error) => { if (!signal.aborted) dispatch(setNewsError(errorText(error))) })
     axios.get(ROUTES_URL, { signal })
       .then(({ data }) => dispatch(setRoutes(data)))
       .catch((error) => { if (!signal.aborted) dispatch(setRoutesError(errorText(error))) })
@@ -64,9 +62,7 @@ function AppRoutes() {
 
   // Повторяет загрузку новостей после сбоя.
   function reloadNews() {
-    axios.get(API_URL)
-      .then(({ data }) => dispatch(setNews(data)))
-      .catch((error) => dispatch(setNewsError(errorText(error))))
+    loadNews(dispatch, true)
   }
 
   // Отправляет форму в PHP и кладёт сохранённую новость в магазин.

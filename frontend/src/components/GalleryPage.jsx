@@ -14,6 +14,7 @@ export default function GalleryPage() {
   const [photoId, setPhotoId] = useState(null)
   const dialog = useRef(null)
   const photo = useSelector(selectGalleryById(photoId))
+  const photoCategory = categories.items.find(({ id }) => id === photo?.categoryId)
   const intro = sections.items.find(({ slug }) => slug === 'gallery')?.blocks.find(({ key }) => key === 'intro')
   const options = categories.items.filter(({ scope, id }) =>
     scope === 'gallery' || gallery.items.some((item) => item.categoryId === id))
@@ -101,7 +102,10 @@ export default function GalleryPage() {
               <button type="button" className="button button-secondary" onClick={closePhoto} autoFocus>Закрыть</button>
             </div>
             <img className="gallery-dialog-image" src={photo.path} alt={photo.description} />
+            {photoCategory && <p className="meta">{photoCategory.name}</p>}
             <p>{photo.description}</p>
+            {photo.details && <p>{photo.details}</p>}
+            <p><a className="text-link" href={photo.path} target="_blank" rel="noopener noreferrer">Открыть в полном размере</a></p>
           </div>
         </dialog>
       )}

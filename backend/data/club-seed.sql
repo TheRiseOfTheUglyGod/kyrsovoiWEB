@@ -29,11 +29,11 @@ INSERT INTO section_texts (section_id, block_key, title, body, sort_order)
 SELECT section_id, block_key, title, body, sort_order FROM seed WHERE NOT EXISTS (SELECT 1 FROM section_texts);
 
 WITH seed(id, path, alt_text) AS (VALUES
-    (1, '/images/news1.svg', 'Иллюстрация к клубному заезду по набережной'),
-    (2, '/images/news2.svg', 'Иллюстрация к вечерней велосипедной тренировке'),
-    (3, '/images/news3.svg', 'Иллюстрация к командной гонке по холмам'),
-    (4, '/images/news4.svg', 'Иллюстрация к занятиям школы велосипедиста'),
-    (5, '/images/news5.svg', 'Иллюстрация к мастер-классу по обслуживанию велосипеда')
+    (1, '/images/news1.jpg', 'Иллюстрация к клубному заезду по набережной'),
+    (2, '/images/news2.jpg', 'Иллюстрация к вечерней велосипедной тренировке'),
+    (3, '/images/news3.jpg', 'Иллюстрация к командной гонке по холмам'),
+    (4, '/images/news4.jpg', 'Иллюстрация к занятиям школы велосипедиста'),
+    (5, '/images/news5.jpg', 'Иллюстрация к мастер-классу по обслуживанию велосипеда')
 )
 INSERT INTO site_images (id, path, alt_text)
 SELECT id, path, alt_text FROM seed WHERE NOT EXISTS (SELECT 1 FROM site_images);

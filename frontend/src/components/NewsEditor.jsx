@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import { selectNewsState } from '../features/news/newsSlice.js'
+import useNewsLoad from '../features/news/useNewsLoad.js'
 import { selectCategoriesState } from '../features/categories/categoriesSlice.js'
 import { formatDate } from '../utils.js'
 import LoadStatus from './LoadStatus.jsx'
@@ -80,7 +80,7 @@ function NewsEditorForm({ record, busy, categories, images, onSubmit, onCancel }
 // Выводит редактор и список сохранённых новостей.
 export default function NewsEditor({ images, onSave, onDelete }) {
   const { reloadNews } = useOutletContext()
-  const news = useSelector(selectNewsState)
+  const news = useNewsLoad()
   const categories = useSelector(selectCategoriesState)
   const options = categories.items.filter(({ scope }) => scope === 'news' || scope === null)
   const [editor, setEditor] = useState(null)

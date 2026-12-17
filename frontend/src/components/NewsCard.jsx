@@ -9,7 +9,9 @@ export default function NewsCard({ item, heading: Heading = 'h3', newsSearch }) 
   return (
     <article className="news-card">
       {item.image && (
-        <img className="card-media" src={item.image} width="800" height="450" alt="" loading="lazy" />
+        <Link to={'/news/' + item.id} state={{ newsSearch }} aria-label={'Читать новость: ' + item.title}>
+          <img className="card-media" src={item.image} width="800" height="450" alt="" loading="lazy" />
+        </Link>
       )}
       <div className="card-content">
         <div className="meta">

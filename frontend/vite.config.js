@@ -20,6 +20,10 @@ export default defineConfig({
       interval: 300,
     },
     proxy: {
+      "/news-data": {
+        target: "http://json-server:3001",
+        rewrite: (path) => path.replace(/^\/news-data/, ""),
+      },
       "/api": {
         target: "http://127.0.0.1",
         changeOrigin: true,

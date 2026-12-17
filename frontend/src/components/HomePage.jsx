@@ -2,14 +2,14 @@ import { Link, useOutletContext } from 'react-router-dom'
 import LoadStatus from './LoadStatus.jsx'
 import NewsCard from './NewsCard.jsx'
 import { useSelector } from 'react-redux'
-import { selectNewsState } from '../features/news/newsSlice.js'
+import useNewsLoad from '../features/news/useNewsLoad.js'
 import { selectRoutesState } from '../features/routes/routesSlice.js'
 
 // Выводит информацию о клубе, последние новости и маршруты.
 export default function HomePage() {
   const { sections, reloadNews } = useOutletContext()
   const routes = useSelector(selectRoutesState)
-  const news = useSelector(selectNewsState)
+  const news = useNewsLoad()
   const blocks = sections.items.find((item) => item.slug === 'home')?.blocks ?? []
   const intro = blocks.find((block) => block.key === 'intro')
   const latest = blocks.find((block) => block.key === 'latest')
