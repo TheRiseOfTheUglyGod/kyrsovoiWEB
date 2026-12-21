@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, useSearchParams } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import axios from 'axios'
@@ -25,13 +25,38 @@ const catalogs = {
   },
   gallery: {
     url: GALLERY_URL, select: selectGalleryState, save: setGallery,
-    fields: [title, category, ['path', 'Путь к фотографии', 255], description, ['details', 'Подробности', 4000, true]],
+    fields: [title, category, ['photo', 'Фотография', 'file'], description, ['details', 'Подробности', 4000, true]],
   },
   products: {
     url: PRODUCTS_URL, select: selectProductsState, save: setProducts,
     fields: [title, ['kind', 'Тип товара', 'select'], ['price', 'Цена, ₽', 'number'], description,
       ['imagePath', 'Путь к изображению', 255, true]],
   },
+}
+
+function PhotoPicker({ current }) {
+  const [preview, setPreview] = useState('')
+  useEffect(() => () => {
+    if (preview) URL.revokeObjectURL(preview)
+  }, [preview])
+
+  function choose(event) {
+    const input = event.target
+    const file = input.files[0]
+    const tooLarge = file && file.size > 8 * 1024 * 1024
+    input.setCustomValidity(tooLarge ? 'Выберите файл до 8 МБ' : '')
+    if (tooLarge) input.reportValidity()
+    setPreview(file && !tooLarge ? URL.createObjectURL(file) : '')
+  }
+
+  return <div>
+    <label>{current ? 'Заменить фотографию' : 'Фотография'}
+      <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required={!current}
+        aria-describedby="photo-help" onChange={choose} />
+    </label>
+    <small id="photo-help">JPEG, PNG или WebP до 8 МБ и 24 Мп. {current && 'Без нового файла сохранится прежний снимок.'}</small>
+    {(preview || current) && <img className="photo-preview" src={preview || current} alt="Предпросмотр фотографии" />}
+  </div>
 }
 
 // У трёх каталогов общий цикл редактирования, состав полей задаётся выше.
@@ -52,6 +77,7 @@ function CatalogEditor({ tab }) {
     setMessage('')
     try {
       if (!body) await axios.delete(url, { params: { id } })
+      else if (body instanceof FormData) await axios.post(url, body, { params: { id } })
       else if (id) await axios.put(url, body, { params: { id } })
       else await axios.post(url, body)
       setRecord(null)
@@ -65,8 +91,16 @@ function CatalogEditor({ tab }) {
 
   function submit(event) {
     event.preventDefault()
-    const body = Object.fromEntries(new FormData(event.currentTarget))
+    const form = new FormData(event.currentTarget)
+    if (tab === 'gallery' && form.get('photo')?.name) {
+      write(record.id, form)
+      return
+    }
+    form.delete('photo')
+    const body = Object.fromEntries(form)
+    if (tab === 'gallery') body.path = record.path
     for (const [key, , type] of fields) {
+      if (type === 'file') continue
       if (type === 'number' || key === 'categoryId') body[key] = Number(body[key])
       else body[key] = body[key].trim() || null
     }
@@ -92,6 +126,7 @@ function CatalogEditor({ tab }) {
       <h2>{record.id ? 'Редактирование' : 'Новая запись'}</h2>
       <fieldset disabled={busy}>
         {fields.map(([name, label, type, optional]) => {
+          if (type === 'file') return <PhotoPicker key={name} current={record.path} />
           const props = { name, defaultValue: record[name] ?? '', required: !optional }
           return <label key={name}>{label}{optional && ' (необязательно)'}
             {type === 'select' ? <select {...props}>
