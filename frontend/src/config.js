@@ -10,3 +10,8 @@ export const CATEGORIES_URL = '/api/categories.php'
 export function sectionPath(slug) {
   return slug === 'home' ? '/' : '/' + slug
 }
+
+export const AUTH_URL = '/api/auth.php'
+export const PRODUCTS_URL = '/api/products.php'
+export const CART_URL = '/api/cart.php'
+export const ORDERS_URL = '/api/orders.php'

@@ -4,6 +4,8 @@ import { sectionPath } from '../config.js'
 import { useSelector } from 'react-redux'
 import { selectNewsById } from '../features/news/newsSlice.js'
 import { selectRoutesById } from '../features/routes/routesSlice.js'
+import { selectUser } from '../features/auth/authSlice.js'
+import { selectCartCount } from '../features/cart/cartSlice.js'
 import LoadStatus from './LoadStatus.jsx'
 
 // Читает последнее выбранное оформление, если браузер разрешает localStorage.
@@ -16,7 +18,10 @@ function readTheme() {
 }
 
 // Выводит общую шапку, меню, текущую страницу и подвал.
-export default function Layout({ sections, reloadNews }) {
+export default function Layout({ sections, reloadNews, logout }) {
+  const user = useSelector(selectUser)
+  const count = useSelector(selectCartCount)
+  const [logoutError, setLogoutError] = useState(false)
   const [theme, setTheme] = useState(readTheme)
   const [lastViewedId, setLastViewedId] = useState(null)
   const { pathname } = useLocation()
@@ -26,7 +31,8 @@ export default function Layout({ sections, reloadNews }) {
   const activePage = sections.items.find((section) => sectionPath(section.slug) === pathname)
   const article = useSelector(selectNewsById(articleRoute?.params.id))
   const route = useSelector(selectRoutesById(routeMatch?.params.id))
-  const pageTitle = article?.title || route?.title || activePage?.title ||
+  const titles = { '/admin': 'Админ-панель', '/login': 'Вход', '/orders': 'Мои заказы', '/cart': 'Корзина' }
+  const pageTitle = titles[pathname] || article?.title || route?.title || activePage?.title ||
     (pathname === '/editor/news' ? 'Редактор новостей' : null) ||
     (articleRoute ? 'Новость' : null)
 
@@ -76,10 +82,23 @@ export default function Layout({ sections, reloadNews }) {
               </ul>
             ) : <LoadStatus resource={sections} pendingText="Загружаем меню…" />}
           </nav>
-          <button type="button" className="theme-toggle" aria-pressed={theme === 'dark'}
-            onClick={toggleTheme}>
-            Тёмная тема
-          </button>
+          <div className="auth-actions">
+            {user ? <>
+              <span className="badge-role">{user.login} ({user.role})</span>
+              {user.role === 'admin' && <Link className="text-link" to="/admin">Админ-панель</Link>}
+              <Link className="text-link" to="/orders">Мои заказы</Link>
+              <Link className="text-link" to="/cart">Корзина ({count})</Link>
+              <button type="button" className="theme-toggle" onClick={async () => {
+                setLogoutError(false)
+                try { await logout() } catch { setLogoutError(true) }
+              }}>Выйти</button>
+              {logoutError && <span role="alert">Ошибка выхода</span>}
+            </> : <Link className="button button-green" to="/login">Войти</Link>}
+            <button type="button" className="theme-toggle" aria-pressed={theme === 'dark'}
+              onClick={toggleTheme}>
+              Тёмная тема
+            </button>
+          </div>
         </div>
       </header>
       <main id="main-content" className="wrap main-content" tabIndex={-1}>

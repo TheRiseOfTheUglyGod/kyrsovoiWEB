@@ -2,6 +2,7 @@ import { Link, useLocation, useOutletContext, useSearchParams } from 'react-rout
 import LoadStatus from './LoadStatus.jsx'
 import NewsCard from './NewsCard.jsx'
 import { useSelector } from 'react-redux'
+import { selectUser } from '../features/auth/authSlice.js'
 import { selectNewsById } from '../features/news/newsSlice.js'
 import useNewsLoad from '../features/news/useNewsLoad.js'
 import { selectCategoriesState } from '../features/categories/categoriesSlice.js'
@@ -16,6 +17,7 @@ export default function NewsList() {
   const { sections, lastViewedId, reloadNews } = useOutletContext()
   const { search } = useLocation()
   const [params, setParams] = useSearchParams()
+  const user = useSelector(selectUser)
   const news = useNewsLoad()
   const categories = useSelector(selectCategoriesState)
   const options = categories.items.filter(({ scope, id }) =>
@@ -56,7 +58,7 @@ export default function NewsList() {
           <h1>{section?.title ?? 'Новости и события'}</h1>
           {section && <p>{section.blocks.find(({ key }) => key === 'intro')?.body}</p>}
         </div>
-        <Link className="button button-secondary" to="/editor/news">Редактор новостей</Link>
+        {user?.role === 'admin' && <Link className="button button-secondary" to="/editor/news">Редактор новостей</Link>}
       </header>
       {viewed && (
         <p className="recent-news">Вы смотрели{' '}

@@ -397,3 +397,54 @@ h3 { font-size: 1.2rem; margin-bottom: 0.55rem; }
 .gallery-dialog-content p { margin: 0.65rem 0 0; }
 [data-theme="dark"] .catalog-filter .button[aria-pressed="true"] { background: #dae983; color: #182f26; }
 [data-theme="dark"] .gallery-dialog { background: #1d3128; border-color: #455b50; color: #edf3e9; }
+
+/* Аккаунт и магазин */
+.header-inner, .auth-actions, .cart-item, .cart-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+.header-inner, .cart-item { justify-content: space-between; }
+.header-inner nav { order: 3; width: 100%; }
+.header-inner .site-nav, .auth-actions .theme-toggle { margin: 0; }
+.auth-actions { font-size: 0.92rem; }
+.auth-actions .button { padding: 0.4rem 1rem; }
+.badge-role {
+  display: inline-block;
+  background: #e7efcf;
+  color: #234733;
+  padding: 0.25rem 0.7rem;
+  border-radius: 1.5rem;
+  font-weight: 600;
+}
+.login-form { max-width: 30rem; margin: 2rem auto; }
+.product-card { display: flex; flex-direction: column; gap: 0.6rem; }
+.product-card h2, .product-card .meta { margin: 0; }
+.product-card .editor-actions { justify-content: space-between; margin-top: auto; padding-top: 0.7rem; }
+.product-art {
+  width: 100%;
+  height: 8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.45rem;
+  object-fit: cover;
+  background: #e7efcf;
+  color: #244637;
+}
+.product-art.training { background: #ffe4c3; color: #82421c; }
+.product-art.rental { background: #d7ebed; color: #1e515c; }
+.product-art svg { width: 7rem; }
+.price, .cart-total { font-size: 1.25rem; }
+.cart-total { justify-content: flex-end; margin: 1.2rem 0; }
+.cart-item, .order-card { margin-bottom: 0.85rem; overflow-wrap: anywhere; }
+.cart-item > div:first-child { flex: 1 1 14rem; }
+[data-theme="dark"] .badge-role { background: #354e39; color: #dae983; }
+[data-theme="dark"] .product-art { filter: brightness(0.85); }
+[data-theme="dark"] .order-card select { background: #14221d; color: #edf3e9; }
+@media (max-width: 40rem) {
+  .auth-actions { gap: 0.55rem; }
+  .cart-item > div:first-child { flex-basis: 100%; }
+  .cart-total { justify-content: space-between; }
+  .login-form h1 { font-size: 2rem; }
+}
