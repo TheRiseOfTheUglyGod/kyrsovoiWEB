@@ -1,13 +1,12 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__) . '/club-catalog.php';
 
-require_once dirname(__DIR__) . '/club-http.php';
-require_once dirname(__DIR__) . '/club-db.php';
-
-// Читает фотографии галереи и их категории из базы.
-club_api(['GET'], static function (): never {
-    $rows = club_pdo()->query(
-        'SELECT id, title, path, description, details, category_id AS categoryId FROM gallery_images ORDER BY id'
-    );
-    club_json_response($rows->fetchAll(PDO::FETCH_ASSOC));
-});
+club_catalog('gallery_images', 'id, title, path, description, details, category_id AS categoryId',
+    static fn(array $input): array => [
+        'title' => club_text($input, 'title', 160),
+        'category_id' => club_category($input, 'gallery'),
+        'path' => club_image_path(club_text($input, 'path', 255)),
+        'description' => club_text($input, 'description', 2000),
+        'details' => club_text($input, 'details', 4000, true),
+    ]);

@@ -1,23 +1,13 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__) . '/club-catalog.php';
 
-require_once dirname(__DIR__) . '/club-http.php';
-require_once dirname(__DIR__) . '/club-db.php';
-
-// Загружает все маршруты или один маршрут по идентификатору.
-club_api(['GET'], static function (): never {
-    $pdo = club_pdo();
-    $sql = 'SELECT id, title, category_id AS categoryId, distance_km AS distanceKm,
-                   start_point AS startPoint, description, details FROM club_routes';
-    if (!array_key_exists('id', $_GET)) {
-        club_json_response($pdo->query($sql . ' ORDER BY id')->fetchAll(PDO::FETCH_ASSOC));
-    }
-
-    $query = $pdo->prepare($sql . ' WHERE id = :id');
-    $query->execute(['id' => club_query_id()]);
-    $route = $query->fetch(PDO::FETCH_ASSOC);
-    if ($route === false) {
-        throw new ClubApiError(404, 'Маршрут не найден');
-    }
-    club_json_response($route);
-});
+club_catalog('club_routes', 'id, title, category_id AS categoryId, distance_km AS distanceKm,
+    start_point AS startPoint, description, details', static fn(array $input): array => [
+    'title' => club_text($input, 'title', 160),
+    'category_id' => club_category($input, 'routes'),
+    'distance_km' => club_positive($input['distanceKm'] ?? null),
+    'start_point' => club_text($input, 'startPoint', 255),
+    'description' => club_text($input, 'description', 4000),
+    'details' => club_text($input, 'details', 8000),
+]);
