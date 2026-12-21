@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once dirname(__DIR__) . '/club-http.php';
+require_once dirname(__DIR__) . '/club-auth.php';
 require_once dirname(__DIR__) . '/club-db.php';
 
 const CLUB_NEWS_SELECT = "
@@ -134,6 +134,7 @@ function club_delete_news(PDO $pdo, int $id): void
 
 // Выбирает операцию с новостями по методу HTTP.
 club_api(['GET', 'POST', 'PUT', 'DELETE'], static function (string $method): never {
+    if ($method !== 'GET') club_require_admin();
     $pdo = club_pdo();
     if ($method === 'GET') {
         $id = array_key_exists('id', $_GET) ? club_query_id() : null;

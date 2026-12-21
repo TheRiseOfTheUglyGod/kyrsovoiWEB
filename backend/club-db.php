@@ -62,7 +62,7 @@ function club_import_news(PDO $pdo): void
 function club_pdo(): PDO
 {
     $pdo = mivlgu_pdo();
-    if (club_schema_version($pdo) >= 3) {
+    if (club_schema_version($pdo) >= 4) {
         return $pdo;
     }
 
@@ -91,6 +91,11 @@ function club_pdo(): PDO
             club_run_sql_file($pdo, 'club-migrate-v3.sql');
             $pdo->exec('INSERT INTO club_migrations (version) VALUES (3)');
         }
+        if ($version < 4) {
+            club_run_sql_file($pdo, 'club-migrate-v4.sql');
+            $pdo->prepare('INSERT INTO club_migrations (version) VALUES (4)')->execute();
+            club_seed_users($pdo);
+        }
         $pdo->exec('COMMIT');
     } catch (Throwable $exception) {
         $pdo->exec('ROLLBACK');
@@ -98,4 +103,24 @@ function club_pdo(): PDO
     }
 
     return $pdo;
+}
+
+/** Создаёт учебные записи один раз, сохраняя только хеши. */
+function club_seed_users(PDO $pdo): void
+{
+    $count = $pdo->prepare('SELECT COUNT(*) FROM users');
+    $count->execute();
+    if ($count->fetchColumn() > 0) return;
+    $insert = $pdo->prepare('INSERT INTO users(login, password_hash, role, created_at) VALUES (?, ?, ?, ?)');
+    foreach (['admin', 'user'] as $login) {
+        $insert->execute([$login, password_hash($login . '123', PASSWORD_DEFAULT), $login, date('c')]);
+    }
+}
+
+// Новые обработчики используют общее соединение и параметры PDO.
+function club_query(string $sql, array $params = []): PDOStatement
+{
+    $stmt = club_pdo()->prepare($sql);
+    $stmt->execute($params);
+    return $stmt;
 }
