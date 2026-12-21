@@ -88,7 +88,7 @@
 - Изменён [frontend/src/styles.css](frontend/src/styles.css)
 - Изменён [frontend/src/utils.js](frontend/src/utils.js)
 
-Обновлены [README](README.md), [сценарий защиты](Защита.md) и пояснительная записка Word. Подготовлены [текст для Word](PZ_CHANGES.md) и данный файл.
+Обновлены [README](README.md), [сценарий защиты](Защита.md) и пояснительная записка Word. Полный код собран в [основном контексте](COURSEWORK_CONTEXT.md).
 
 ## Проверки на стенде
 

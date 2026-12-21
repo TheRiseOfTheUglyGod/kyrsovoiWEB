@@ -1,6 +1,6 @@
 # Сайт велоклуба · Контекст для защиты курсовой по веб-разработке
 
-Состояние исходников на коммите `6c9fe84`. Пути отсчитываются от каталога с `docker-compose.yml`. Для поиска конкретного листинга используйте имя файла в заголовке четвёртого уровня.
+Состояние исходников на коммите `0ed5f42`. Пути отсчитываются от каталога с `docker-compose.yml`. Для поиска конкретного листинга используйте имя файла в заголовке четвёртого уровня.
 
 [1. Проект](#project) · [2. Структура](#tree) · [3. Docker](#docker) · [4. Сервер](#server) · [5. SQLite](#sqlite) · [6. Интерфейс](#ui) · [7. Окружение](#config) · [8. Вопросы](#questions) · [Самопроверка](#check)
 
@@ -8,7 +8,7 @@
 
 ## 1. Проект и запуск
 
-**Тема курсовой — разработка сайта велоклуба.** Посетитель находит публикации по словам и категории, читает новости, выбирает веломаршрут по уровню, смотрит фотографии и контакты. Через редактор можно создать, исправить и удалить публикацию. Карточка новости объединяет текст, дату, категорию и необязательную иллюстрацию. У маршрута есть дистанция и место старта. У фотографии есть подпись и подробности.
+**Тема курсовой — разработка сайта велоклуба.** Посетитель находит публикации по словам и категории, читает новости, выбирает веломаршрут по уровню, смотрит фотографии и контакты. Участник оформляет заказы в магазине и отслеживает их статус. Администратор управляет каталогами и заказами. Через редактор администратор может создать, исправить и удалить публикацию. Карточка новости объединяет текст, дату, категорию и необязательную иллюстрацию. У маршрута есть дистанция и место старта. У фотографии есть подпись и подробности.
 
 | Часть | Реализация |
 |---|---|
@@ -39,19 +39,28 @@
 ├── .gitattributes
 ├── .gitignore
 ├── COURSEWORK_CONTEXT.md
+├── COURSEWORK_CONTEXT_ADDENDUM.md
 ├── README.md
 ├── backend/
 │   ├── api/
+│   │   ├── auth.php
+│   │   ├── cart.php
 │   │   ├── categories.php
 │   │   ├── gallery.php
 │   │   ├── images.php
 │   │   ├── news.php
 │   │   ├── notes.php
+│   │   ├── orders.php
+│   │   ├── photo.php
 │   │   ├── ping.php
+│   │   ├── products.php
 │   │   ├── routes.php
 │   │   └── sections.php
+│   ├── club-auth.php
+│   ├── club-catalog.php
 │   ├── club-db.php
 │   ├── club-http.php
+│   ├── club-shop.php
 │   ├── composer.json
 │   ├── config.php
 │   ├── data/
@@ -60,6 +69,8 @@
 │   │   ├── club-catalog-seed.sql
 │   │   ├── club-migrate-v2.sql
 │   │   ├── club-migrate-v3.sql
+│   │   ├── club-migrate-v4.sql
+│   │   ├── club-migrate-v5.sql
 │   │   ├── club-schema.sql
 │   │   ├── club-seed.sql
 │   │   └── news.json
@@ -78,25 +89,35 @@
 │   ├── package.json
 │   ├── public/
 │   │   └── images/
-│   │       └── gallery/
+│   │       ├── gallery/
+│   │       └── products/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── app/
 │   │   │   └── store.js
 │   │   ├── components/
+│   │   │   ├── AdminPage.jsx
+│   │   │   ├── CartPage.jsx
 │   │   │   ├── GalleryPage.jsx
 │   │   │   ├── HomePage.jsx
 │   │   │   ├── Layout.jsx
 │   │   │   ├── LoadStatus.jsx
+│   │   │   ├── LoginPage.jsx
 │   │   │   ├── NewsCard.jsx
 │   │   │   ├── NewsDetail.jsx
 │   │   │   ├── NewsEditor.jsx
 │   │   │   ├── NewsList.jsx
+│   │   │   ├── OrdersPage.jsx
 │   │   │   ├── RouteDetail.jsx
 │   │   │   ├── RoutesPage.jsx
-│   │   │   └── SectionPage.jsx
+│   │   │   ├── SectionPage.jsx
+│   │   │   └── ShopPage.jsx
 │   │   ├── config.js
 │   │   ├── features/
+│   │   │   ├── auth/
+│   │   │   │   └── authSlice.js
+│   │   │   ├── cart/
+│   │   │   │   └── cartSlice.js
 │   │   │   ├── categories/
 │   │   │   │   └── categoriesSlice.js
 │   │   │   ├── gallery/
@@ -104,8 +125,12 @@
 │   │   │   ├── news/
 │   │   │   │   ├── newsSlice.js
 │   │   │   │   └── useNewsLoad.js
-│   │   │   └── routes/
-│   │   │       └── routesSlice.js
+│   │   │   ├── orders/
+│   │   │   │   └── ordersSlice.js
+│   │   │   ├── routes/
+│   │   │   │   └── routesSlice.js
+│   │   │   └── shop/
+│   │   │       └── productsSlice.js
 │   │   ├── main.jsx
 │   │   ├── styles.css
 │   │   └── utils.js
@@ -288,13 +313,13 @@ priority=20
 | PUT | `/api/news.php?id=:id` | Замена полей, ответ 200 с записью | `club_news_fields`, `club_save_news` |
 | DELETE | `/api/news.php?id=:id` | Удаление, возвращается id или ошибка 404 | `club_delete_news` |
 | GET | `/api/categories.php` | Все id, названия, области и коды | callback `club_api` в categories.php |
-| GET | `/api/routes.php`, `/api/routes.php?id=:id` | Список по id или один маршрут | callback `club_api` в routes.php, `club_query_id` |
-| GET | `/api/gallery.php` | Массив фотографий с путями и описаниями | callback `club_api` в gallery.php |
+| GET | `/api/routes.php`, `/api/routes.php?id=:id` | Список по id или один маршрут | `club_catalog` в routes.php, `club_query_id` |
+| GET | `/api/gallery.php` | Массив фотографий с путями и описаниями | `club_catalog` в gallery.php |
 | GET | `/api/images.php` | Иллюстрации для редактора | `club_read_images` |
 | GET | `/api/sections.php` | Упорядоченное меню | `club_read_sections` |
 | GET | `/api/sections.php?include=content` | Все разделы с блоками и картинками | `club_read_sections`, `club_section_content` |
 | GET | `/api/sections.php?slug=about` | Один раздел по коду, например about | те же функции, slug имеет приоритет |
-| OPTIONS | Все шесть модулей клуба выше | 204, допустимые методы в Allow | `club_api` |
+| OPTIONS | Модули клуба с club_api | 204, допустимые методы в Allow | `club_api` |
 | GET | `/api/ping.php` | Версия PHP и время, без проверки метода | верхний уровень ping.php |
 | GET | `/api/notes.php` | Учебные заметки по убыванию id | ветка GET, `respond` |
 | POST | `/api/notes.php` | Запись поля text, ответ 201 с id | `json_input`, `respond` |
@@ -324,11 +349,401 @@ priority=20
 
 ### Вход и границы доступа
 
-Регистрация посетителей в проекте отсутствует. Токены и middleware авторизации для редактора и API новостей в проекте отсутствуют. Любой клиент с доступом к API может изменять новости. Это учебный стенд для локальной демонстрации.
+Публичная регистрация отсутствует. При миграции v4 клуб получает две учебные записи. Для проверки используйте admin / admin123 и user / user123. В users хранятся хеши PASSWORD_DEFAULT. Вход на сайт и вход в учебный SQL-клиент независимы.
+
+### Авторизация и права на запись
+
+1. App при монтировании вызывает GET /api/auth.php. Ответ содержит user со свойствами id, login, role или null.
+2. LoginPage отправляет login и password через POST. PHP проверяет password_verify, обновляет идентификатор сессии и записывает только user_id. Cookie VELOCLUBSID имеет HttpOnly, SameSite=Lax и Path=/. Если стандартный каталог сессий недоступен для записи, используется временная папка. Запросы Axios идут через Vite с того же адреса сайта.
+3. club_current_user заново читает пользователя из SQLite. club_require_user возвращает 401 гостю, club_require_admin возвращает 403 вошедшему без роли admin. Защита действует и при прямом вызове PHP. AdminOnly в React отвечает за экран доступа.
+4. DELETE завершает сессию. Клиент очищает auth, cart и orders. При повторном входе App получает сохранённую корзину владельца.
+
+Пути указаны относительно /api/. Все обработчики используют club_api. Для POST и PUT используется объект JSON, кроме загрузки снимка в галерею. Клиент получает имена полей в camelCase. При неверном формате возможны 400 и 415, при нарушении правил полей — 422, для неизвестной записи — 404. OPTIONS возвращает 204, неподдерживаемый метод — 405.
+
+| Путь | Методы | Право и результат |
+|---|---|---|
+| auth.php | GET, POST, DELETE | Проверка сессии, вход по login/password и выход. GET возвращает user или null |
+| news.php, routes.php, gallery.php, products.php | GET | Публичный список. Новости и маршруты поддерживают ?id= |
+| Те же четыре пути | POST, PUT ?id=, DELETE ?id= | Только admin. Создание 201, изменение 200, удаление возвращает id |
+| cart.php | GET, POST, PUT, DELETE ?productId= | Вошедший пользователь, только своя корзина. POST прибавляет quantity, PUT устанавливает значение. Ответ содержит items и total |
+| orders.php | GET, POST | Собственные заказы по убыванию id, создание из корзины с кодом 201. Пустая корзина даёт 422 |
+| orders.php?all=1 | GET | Только admin. Все заказы с login |
+| orders.php?id= | PUT, DELETE | Только admin. Изменение status или каскадное удаление |
+
+Гостю защищённые методы возвращают 401, роли user административные методы возвращают 403. Контроль роли выполняется в PHP. Администратор управляет заказами, чужие корзины ему через API не выдаются.
+
+### Корзина и оформление заказа
+
+- ShopPage отправляет POST /api/cart.php с productId и quantity. SQLite суммирует повторные добавления через ON CONFLICT. Лимит 99 относится к сумме в строке. PUT задаёт точное количество. DELETE получает productId в URL. Все операции ограничены владельцем из сессии.
+- club_cart возвращает items с productId, title, price, quantity, subtotal, imagePath и общий total. Селектор selectCartCount складывает количества. Три шлема по 3500 ₽ и одно джерси за 2800 ₽ дают две строки, четыре единицы и 13 300 ₽.
+- CartPage отправляет POST /api/orders.php с пустым объектом. club_checkout после BEGIN IMMEDIATE читает текущие цены, создаёт orders и order_items и очищает корзину. Ошибка вызывает ROLLBACK. Повторный запрос с пустой корзиной получает 422. Успешный ответ 201 содержит заказ и его позиции. Реальная оплата отсутствует.
+- При удалении товара корзина обновляется каскадно. В истории сохраняются цена, название и количество. Пользователь видит свои заказы, администратор может запросить все, изменить статус и удалить заказ.
+
+### Вход в SQL-клиент
 
 Свой вход есть у SQL-клиента `db.php`. При настройке `mivlgu_auth_save` сохраняет имя и хеш пароля в локальном `backend/data/db-auth.json`. Файл имеет приоритет над пустыми по умолчанию константами. Проверка выполняется через `mivlgu_auth_verify`. PHP хранит имя в `$_SESSION['db_user']`, при выходе удаляет его. Этот механизм не шифрует SQLite. Ветка setup_auth не проверяет на сервере, выполнена ли уже настройка. Публиковать SQL-клиент и диагностику в открытом доступе опасно.
 
 ### Подключение, HTTP и обработчики
+
+#### `backend/api/auth.php`
+
+```php
+<?php
+declare(strict_types=1);
+
+require_once dirname(__DIR__) . '/club-auth.php';
+
+club_api(['GET', 'POST', 'DELETE'], static function (string $method): never {
+    club_session_start();
+    if ($method === 'GET') club_json_response(['user' => club_current_user()]);
+    if ($method === 'DELETE') {
+        $_SESSION = [];
+        session_destroy();
+        setcookie(session_name(), '', ['expires' => 1, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
+        club_json_response(['ok' => true]);
+    }
+    $input = club_json_input();
+    if (!is_string($input['login'] ?? null) || !is_string($input['password'] ?? null)) {
+        throw new ClubApiError(422, 'Введите логин и пароль');
+    }
+    $row = club_query('SELECT id, password_hash FROM users WHERE login = ?', [trim($input['login'])])->fetch(PDO::FETCH_ASSOC);
+    if (!$row || !password_verify($input['password'], $row['password_hash'])) {
+        throw new ClubApiError(401, 'Неверный логин или пароль');
+    }
+    session_regenerate_id(true);
+    $_SESSION = ['user_id' => $row['id']];
+    club_json_response(['user' => club_current_user()]);
+});
+```
+
+#### `backend/api/cart.php`
+
+```php
+<?php
+declare(strict_types=1);
+require_once dirname(__DIR__) . '/club-shop.php';
+
+club_api(['GET','POST','PUT','DELETE'], static function (string $method): never {
+    $userId = club_require_user()['id'];
+    if ($method === 'GET') club_json_response(club_cart($userId));
+    $input = $method === 'DELETE' ? [] : club_json_input();
+    $id = $method === 'DELETE'
+        ? filter_var($_GET['productId'] ?? null, FILTER_VALIDATE_INT)
+        : ($input['productId'] ?? null);
+    if (!is_int($id) || $id < 1) throw new ClubApiError(422, 'Укажите товар');
+    $qty = $input['quantity'] ?? null;
+    if ($method !== 'DELETE' && (!is_int($qty) || $qty < 1 || $qty > 99)) {
+        throw new ClubApiError(422, 'Количество от 1 до 99');
+    }
+    club_json_response(club_transaction(static function () use ($method, $userId, $id, $qty): array {
+        if ($method === 'POST') {
+            if (!club_query('SELECT id FROM products WHERE id=?', [$id])->fetchColumn()) {
+                throw new ClubApiError(404, 'Товар не найден');
+            }
+            $stmt = club_query('INSERT INTO cart_items(user_id, product_id, quantity) VALUES (?,?,?)
+                ON CONFLICT(user_id, product_id) DO UPDATE SET quantity=quantity+excluded.quantity
+                WHERE quantity+excluded.quantity<=99', [$userId, $id, $qty]);
+            if (!$stmt->rowCount()) throw new ClubApiError(422, 'Максимум 99 единиц товара');
+        } else {
+            $stmt = $method === 'DELETE'
+                ? club_query('DELETE FROM cart_items WHERE user_id=? AND product_id=?', [$userId, $id])
+                : club_query('UPDATE cart_items SET quantity=? WHERE user_id=? AND product_id=?', [$qty, $userId, $id]);
+            if (!$stmt->rowCount()) throw new ClubApiError(404, 'Товар отсутствует в корзине');
+        }
+        return club_cart($userId);
+    }));
+});
+```
+
+#### `backend/api/orders.php`
+
+```php
+<?php
+declare(strict_types=1);
+require_once dirname(__DIR__) . '/club-shop.php';
+
+club_api(['GET','POST','PUT','DELETE'], static function (string $method): never {
+    $user = club_require_user();
+    if ($method === 'GET') {
+        $all = ($_GET['all'] ?? '') === '1';
+        if ($all) club_require_admin();
+        club_json_response(club_orders($all ? null : $user['id']));
+    }
+    if ($method === 'POST') club_json_response(club_checkout($user['id']), 201);
+    club_require_admin();
+    $id = club_query_id();
+    if ($method === 'DELETE') {
+        if (!club_query('DELETE FROM orders WHERE id=?', [$id])->rowCount()) {
+            throw new ClubApiError(404, 'Заказ не найден');
+        }
+        club_json_response(['id' => $id]);
+    }
+    $status = club_json_input()['status'] ?? null;
+    if (!in_array($status, ['new','processing','done','cancelled'], true)) {
+        throw new ClubApiError(422, 'Недопустимый статус');
+    }
+    club_query('UPDATE orders SET status=? WHERE id=?', [$status, $id]);
+    club_json_response(club_orders(null, $id)[0] ?? throw new ClubApiError(404, 'Заказ не найден'));
+});
+```
+
+#### `backend/api/photo.php`
+
+```php
+<?php
+declare(strict_types=1);
+
+require_once dirname(__DIR__) . '/club-http.php';
+require_once dirname(__DIR__) . '/club-db.php';
+
+// Отдаём только проверенные растровые изображения, без доступа к файлам по пути.
+club_api(['GET'], static function (): never {
+    $token = $_GET['key'] ?? '';
+    if (!is_string($token) || !preg_match('/^[a-f0-9]{32}$/D', $token)) {
+        throw new ClubApiError(404, 'Фотография не найдена');
+    }
+    $photo = club_query('SELECT mime, content FROM gallery_files WHERE token=?', [$token])->fetch(PDO::FETCH_ASSOC);
+    if (!$photo) throw new ClubApiError(404, 'Фотография не найдена');
+    header('Content-Type: ' . $photo['mime']);
+    header('X-Content-Type-Options: nosniff');
+    header('Cache-Control: private, max-age=3600');
+    echo $photo['content'];
+    exit;
+});
+```
+
+#### `backend/api/products.php`
+
+```php
+<?php
+declare(strict_types=1);
+require_once dirname(__DIR__) . '/club-catalog.php';
+
+club_catalog('products', 'id, title, description, price, kind, image_path AS imagePath',
+    static function (array $input): array {
+        if (!in_array($input['kind'] ?? null, ['equipment','training','rental'], true)) {
+            throw new ClubApiError(422, 'Выберите тип товара');
+        }
+        $fields = [
+            'title' => club_text($input, 'title', 160),
+            'description' => club_text($input, 'description', 2000),
+            'price' => club_positive($input['price'] ?? null),
+            'kind' => $input['kind'],
+            'image_path' => club_image_path(club_text($input, 'imagePath', 255, true)),
+        ];
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') $fields['created_at'] = date('c');
+        return $fields;
+    });
+```
+
+#### `backend/club-auth.php`
+
+```php
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/club-http.php';
+require_once __DIR__ . '/club-db.php';
+
+// Сессия сайта независима от учебного SQL-клиента.
+function club_session_start(): void
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_name('VELOCLUBSID');
+        session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'path' => '/']);
+        if (!is_dir(session_save_path()) || !is_writable(session_save_path())) {
+            session_save_path(sys_get_temp_dir());
+        }
+        if (!session_start()) {
+            throw new RuntimeException('Сессия недоступна');
+        }
+    }
+}
+
+// Роль всегда читаем из базы, даже если пользователь уже вошёл.
+function club_current_user(): ?array
+{
+    club_session_start();
+    if (!isset($_SESSION['user_id'])) return null;
+    $user = club_query('SELECT id, login, role FROM users WHERE id = ?', [$_SESSION['user_id']])->fetch(PDO::FETCH_ASSOC);
+    if (!$user) $_SESSION = [];
+    return $user ?: null;
+}
+
+function club_require_user(): array
+{
+    return club_current_user() ?? throw new ClubApiError(401, 'Требуется вход');
+}
+
+function club_require_admin(): array
+{
+    $user = club_require_user();
+    if ($user['role'] !== 'admin') throw new ClubApiError(403, 'Недостаточно прав');
+    return $user;
+}
+```
+
+#### `backend/club-catalog.php`
+
+```php
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/club-auth.php';
+
+function club_text(array $input, string $key, int $limit, bool $optional = false): ?string
+{
+    $value = $input[$key] ?? null;
+    if ($optional && ($value === null || (is_string($value) && trim($value) === ''))) return null;
+    if (!is_string($value) || trim($value) === '' || str_contains($value, "\0")
+        || preg_match_all('/./us', trim($value)) > $limit) {
+        throw new ClubApiError(422, "Поле $key должно содержать от 1 до $limit символов");
+    }
+    return trim($value);
+}
+
+// Ссылки используются также в href полноразмерной фотографии.
+function club_image_path(?string $path): ?string
+{
+    if ($path !== null && !preg_match('~^(?:/(?!/)|https?://)[^\s\\\\]+$~iu', $path)) {
+        throw new ClubApiError(422, 'Укажите путь от корня сайта или адрес http/https');
+    }
+    return $path;
+}
+
+function club_positive(mixed $value): float
+{
+    if ((!is_int($value) && !is_float($value)) || !is_finite($value) || $value <= 0) {
+        throw new ClubApiError(422, 'Ожидается положительное число');
+    }
+    return (float) $value;
+}
+
+function club_category(array $input, string $scope): int
+{
+    $id = $input['categoryId'] ?? null;
+    if (!is_int($id) || !club_query('SELECT id FROM categories WHERE id=? AND scope=?', [$id, $scope])->fetchColumn()) {
+        throw new ClubApiError(422, 'Выберите категорию этого раздела');
+    }
+    return $id;
+}
+
+// Имена таблиц и полей задаются только обработчиками, все значения передаются отдельно.
+function club_catalog(string $table, string $columns, callable $validate): never
+{
+    club_api(['GET','POST','PUT','DELETE'], static function (string $method) use ($table, $columns, $validate): never {
+        $select = "SELECT $columns FROM $table";
+        if ($method === 'GET' && ($table !== 'club_routes' || !isset($_GET['id']))) {
+            club_json_response(club_query("$select ORDER BY id")->fetchAll(PDO::FETCH_ASSOC));
+        }
+        if ($method !== 'GET') club_require_admin();
+        $id = $method === 'POST' ? null : club_query_id();
+        if ($method === 'DELETE') {
+            if (!club_query("DELETE FROM $table WHERE id=?", [$id])->rowCount()) {
+                throw new ClubApiError(404, 'Запись не найдена');
+            }
+            club_json_response(['id' => $id]);
+        }
+        if ($method !== 'GET') {
+            $fields = $validate(club_json_input());
+            $keys = array_keys($fields);
+            try {
+                if ($method === 'POST') {
+                    $names = implode(', ', $keys);
+                    $marks = implode(', ', array_fill(0, count($keys), '?'));
+                    club_query("INSERT INTO $table ($names) VALUES ($marks)", array_values($fields));
+                    $id = (int) club_pdo()->lastInsertId();
+                } else {
+                    $assign = implode('=?, ', $keys) . '=?';
+                    club_query("UPDATE $table SET $assign WHERE id=?", [...array_values($fields), $id]);
+                }
+            } catch (PDOException $e) {
+                if ($e->getCode() !== '23000') throw $e;
+                throw new ClubApiError(422, $table === 'gallery_images' ? 'Путь уже используется' : 'Проверьте значения полей');
+            }
+        }
+        $row = club_query("$select WHERE id=?", [$id])->fetch(PDO::FETCH_ASSOC);
+        if (!$row) throw new ClubApiError(404, $table === 'club_routes' ? 'Маршрут не найден' : 'Запись не найдена');
+        club_json_response($row, $method === 'POST' ? 201 : 200);
+    });
+}
+```
+
+#### `backend/club-shop.php`
+
+```php
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/club-auth.php';
+
+// Сначала резервируем запись, чтобы два запроса не оформили одну корзину.
+function club_transaction(callable $work): array
+{
+    $pdo = club_pdo();
+    $pdo->exec('BEGIN IMMEDIATE');
+    try {
+        $result = $work();
+        $pdo->exec('COMMIT');
+        return $result;
+    } catch (Throwable $e) {
+        $pdo->exec('ROLLBACK');
+        throw $e;
+    }
+}
+
+function club_cart(int $userId): array
+{
+    $items = club_query('SELECT p.id AS productId, p.title, p.price, c.quantity,
+        ROUND(p.price*c.quantity,2) AS subtotal, p.image_path AS imagePath
+        FROM cart_items c JOIN products p ON p.id=c.product_id WHERE c.user_id=? ORDER BY c.id',
+        [$userId])->fetchAll(PDO::FETCH_ASSOC);
+    return ['items' => $items, 'total' => round(array_sum(array_column($items, 'subtotal')), 2)];
+}
+
+// Загружаем заказы и позиции одним запросом, сохраняя порядок строк.
+function club_orders(?int $owner, ?int $id = null): array
+{
+    $sql = 'SELECT o.id, o.status, o.created_at AS createdAt, o.total, u.login,
+        i.product_id AS productId, i.title, i.price, i.quantity, ROUND(i.price*i.quantity,2) AS subtotal
+        FROM orders o JOIN users u ON o.user_id=u.id JOIN order_items i ON i.order_id=o.id';
+    $params = [];
+    if ($id !== null) {
+        $sql .= ' WHERE o.id=?';
+        $params[] = $id;
+    } elseif ($owner !== null) {
+        $sql .= ' WHERE o.user_id=?';
+        $params[] = $owner;
+    }
+    $orders = [];
+    foreach (club_query($sql . ' ORDER BY o.id DESC, i.id', $params) as $row) {
+        $key = $row['id'];
+        if (!isset($orders[$key])) {
+            $orders[$key] = ['id' => $key, 'status' => $row['status'], 'createdAt' => $row['createdAt'],
+                'total' => $row['total'], 'items' => []];
+            if ($owner === null) $orders[$key]['login'] = $row['login'];
+        }
+        $orders[$key]['items'][] = array_intersect_key($row, array_flip(['productId','title','price','quantity','subtotal']));
+    }
+    return array_values($orders);
+}
+
+function club_checkout(int $userId): array
+{
+    return club_transaction(static function () use ($userId): array {
+        $cart = club_cart($userId);
+        if (!$cart['items']) throw new ClubApiError(422, 'Корзина пуста');
+        club_query("INSERT INTO orders(user_id,status,total,created_at) VALUES (?,'new',?,?)",
+            [$userId, $cart['total'], date('c')]);
+        $id = (int) club_pdo()->lastInsertId();
+        // Цена и название останутся в истории даже после удаления товара.
+        club_query('INSERT INTO order_items(order_id,product_id,title,price,quantity)
+            SELECT ?, p.id, p.title, p.price, c.quantity FROM cart_items c
+            JOIN products p ON p.id=c.product_id WHERE c.user_id=? ORDER BY c.id', [$id, $userId]);
+        club_query('DELETE FROM cart_items WHERE user_id=?', [$userId]);
+        return club_orders($userId, $id)[0];
+    });
+}
+```
 
 В `config.php` находится также DDL таблицы notes, в `club-db.php` — создание club_migrations и импорт новостей. Полный текст этих файлов приведён один раз здесь.
 
@@ -399,7 +814,7 @@ function club_import_news(PDO $pdo): void
 function club_pdo(): PDO
 {
     $pdo = mivlgu_pdo();
-    if (club_schema_version($pdo) >= 3) {
+    if (club_schema_version($pdo) >= 5) {
         return $pdo;
     }
 
@@ -428,6 +843,15 @@ function club_pdo(): PDO
             club_run_sql_file($pdo, 'club-migrate-v3.sql');
             $pdo->exec('INSERT INTO club_migrations (version) VALUES (3)');
         }
+        if ($version < 4) {
+            club_run_sql_file($pdo, 'club-migrate-v4.sql');
+            $pdo->prepare('INSERT INTO club_migrations (version) VALUES (4)')->execute();
+            club_seed_users($pdo);
+        }
+        if ($version < 5) {
+            club_run_sql_file($pdo, 'club-migrate-v5.sql');
+            $pdo->prepare('INSERT INTO club_migrations (version) VALUES (5)')->execute();
+        }
         $pdo->exec('COMMIT');
     } catch (Throwable $exception) {
         $pdo->exec('ROLLBACK');
@@ -435,6 +859,26 @@ function club_pdo(): PDO
     }
 
     return $pdo;
+}
+
+/** Создаёт учебные записи один раз, сохраняя только хеши. */
+function club_seed_users(PDO $pdo): void
+{
+    $count = $pdo->prepare('SELECT COUNT(*) FROM users');
+    $count->execute();
+    if ($count->fetchColumn() > 0) return;
+    $insert = $pdo->prepare('INSERT INTO users(login, password_hash, role, created_at) VALUES (?, ?, ?, ?)');
+    foreach (['admin', 'user'] as $login) {
+        $insert->execute([$login, password_hash($login . '123', PASSWORD_DEFAULT), $login, date('c')]);
+    }
+}
+
+// Новые обработчики используют общее соединение и параметры PDO.
+function club_query(string $sql, array $params = []): PDOStatement
+{
+    $stmt = club_pdo()->prepare($sql);
+    $stmt->execute($params);
+    return $stmt;
 }
 ```
 
@@ -673,16 +1117,90 @@ club_api(['GET'], static function (): never {
 <?php
 declare(strict_types=1);
 
-require_once dirname(__DIR__) . '/club-http.php';
-require_once dirname(__DIR__) . '/club-db.php';
+require_once dirname(__DIR__) . '/club-catalog.php';
 
-// Читает фотографии галереи и их категории из базы.
-club_api(['GET'], static function (): never {
-    $rows = club_pdo()->query(
-        'SELECT id, title, path, description, details, category_id AS categoryId FROM gallery_images ORDER BY id'
-    );
-    club_json_response($rows->fetchAll(PDO::FETCH_ASSOC));
-});
+const CLUB_GALLERY_COLUMNS = 'id, title, path, description, details, category_id AS categoryId';
+
+function club_gallery_fields(array $input): array
+{
+    return [
+        'title' => club_text($input, 'title', 160),
+        'category_id' => club_category($input, 'gallery'),
+        'path' => club_image_path(club_text($input, 'path', 255)),
+        'description' => club_text($input, 'description', 2000),
+        'details' => club_text($input, 'details', 4000, true),
+    ];
+}
+
+// Проверяем содержимое на сервере, не доверяем имени и расширению файла.
+function club_gallery_upload(): array
+{
+    $file = $_FILES['photo'] ?? [];
+    if (($file['error'] ?? null) !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
+        throw new ClubApiError(422, 'Выберите фотографию размером до 8 МБ');
+    }
+    if ($file['size'] > 8 * 1024 * 1024) throw new ClubApiError(422, 'Размер фотографии превышает 8 МБ');
+    $tmp = $file['tmp_name'];
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($tmp);
+    $info = @getimagesize($tmp);
+    if (!$info || !in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true) || $info['mime'] !== $mime) {
+        throw new ClubApiError(422, 'Поддерживаются JPEG, PNG и WebP');
+    }
+    if ($info[0] * $info[1] > 24000000 || max($info[0], $info[1]) > 12000) {
+        throw new ClubApiError(422, 'Слишком большое разрешение фотографии (до 24 Мп и 12 000 пикселей по стороне)');
+    }
+    $content = file_get_contents($tmp);
+    // В учебном образе GD не декодирует WebP. Для него проверяем длину контейнера RIFF.
+    $valid = $mime === 'image/webp'
+        ? unpack('V', substr($content, 4, 4))[1] + 8 === strlen($content)
+        : (bool) @imagecreatefromstring($content);
+    if (!$valid) throw new ClubApiError(422, 'Не удалось прочитать фотографию');
+    return [$mime, $content];
+}
+
+// PHP разбирает multipart в POST. При замене передаём id в строке запроса.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with($_SERVER['CONTENT_TYPE'] ?? '', 'multipart/form-data')) {
+    club_api(['POST'], static function (): never {
+        club_require_admin();
+        $id = isset($_GET['id']) ? club_query_id() : null;
+        [$mime, $content] = club_gallery_upload();
+        $token = bin2hex(random_bytes(16));
+        $fields = club_gallery_fields([
+            ...$_POST,
+            'categoryId' => filter_var($_POST['categoryId'] ?? null, FILTER_VALIDATE_INT),
+            'path' => '/api/photo.php?key=' . $token,
+        ]);
+        $pdo = club_pdo();
+        $pdo->beginTransaction();
+        try {
+            if ($id === null) {
+                club_query('INSERT INTO gallery_images(title, category_id, path, description, details)
+                    VALUES (:title, :category_id, :path, :description, :details)', $fields);
+                $id = (int) $pdo->lastInsertId();
+            } else {
+                $updated = club_query('UPDATE gallery_images SET title=:title, category_id=:category_id,
+                    path=:path, description=:description, details=:details WHERE id=:id', [...$fields, 'id' => $id]);
+                if (!$updated->rowCount()) throw new ClubApiError(404, 'Фотография не найдена');
+            }
+            $stmt = $pdo->prepare('INSERT INTO gallery_files(gallery_id, token, mime, content) VALUES (?,?,?,?)
+                ON CONFLICT(gallery_id) DO UPDATE SET token=excluded.token, mime=excluded.mime, content=excluded.content');
+            $stmt->bindValue(1, $id, PDO::PARAM_INT);
+            $stmt->bindValue(2, $token);
+            $stmt->bindValue(3, $mime);
+            $stmt->bindValue(4, $content, PDO::PARAM_LOB);
+            $stmt->execute();
+            $row = club_query('SELECT ' . CLUB_GALLERY_COLUMNS . ' FROM gallery_images WHERE id=?', [$id])->fetch(PDO::FETCH_ASSOC);
+            $pdo->commit();
+        } catch (Throwable $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+        club_json_response($row, isset($_GET['id']) ? 200 : 201);
+    });
+}
+
+// Сохраняем прежний JSON API, в том числе редактирование текста без замены снимка.
+club_catalog('gallery_images', CLUB_GALLERY_COLUMNS, 'club_gallery_fields');
 ```
 
 #### `backend/api/images.php`
@@ -711,7 +1229,7 @@ club_api(['GET'], static function (string $method): never {
 <?php
 declare(strict_types=1);
 
-require_once dirname(__DIR__) . '/club-http.php';
+require_once dirname(__DIR__) . '/club-auth.php';
 require_once dirname(__DIR__) . '/club-db.php';
 
 const CLUB_NEWS_SELECT = "
@@ -844,6 +1362,7 @@ function club_delete_news(PDO $pdo, int $id): void
 
 // Выбирает операцию с новостями по методу HTTP.
 club_api(['GET', 'POST', 'PUT', 'DELETE'], static function (string $method): never {
+    if ($method !== 'GET') club_require_admin();
     $pdo = club_pdo();
     if ($method === 'GET') {
         $id = array_key_exists('id', $_GET) ? club_query_id() : null;
@@ -960,27 +1479,17 @@ echo json_encode([
 ```php
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__) . '/club-catalog.php';
 
-require_once dirname(__DIR__) . '/club-http.php';
-require_once dirname(__DIR__) . '/club-db.php';
-
-// Загружает все маршруты или один маршрут по идентификатору.
-club_api(['GET'], static function (): never {
-    $pdo = club_pdo();
-    $sql = 'SELECT id, title, category_id AS categoryId, distance_km AS distanceKm,
-                   start_point AS startPoint, description, details FROM club_routes';
-    if (!array_key_exists('id', $_GET)) {
-        club_json_response($pdo->query($sql . ' ORDER BY id')->fetchAll(PDO::FETCH_ASSOC));
-    }
-
-    $query = $pdo->prepare($sql . ' WHERE id = :id');
-    $query->execute(['id' => club_query_id()]);
-    $route = $query->fetch(PDO::FETCH_ASSOC);
-    if ($route === false) {
-        throw new ClubApiError(404, 'Маршрут не найден');
-    }
-    club_json_response($route);
-});
+club_catalog('club_routes', 'id, title, category_id AS categoryId, distance_km AS distanceKm,
+    start_point AS startPoint, description, details', static fn(array $input): array => [
+    'title' => club_text($input, 'title', 160),
+    'category_id' => club_category($input, 'routes'),
+    'distance_km' => club_positive($input['distanceKm'] ?? null),
+    'start_point' => club_text($input, 'startPoint', 255),
+    'description' => club_text($input, 'description', 4000),
+    'details' => club_text($input, 'details', 8000),
+]);
 ```
 
 #### `backend/api/sections.php`
@@ -1852,10 +2361,12 @@ echo "Успех! Картинки в базе обновлены.";
 ### Инициализация
 
 1. `mivlgu_pdo` открывает файл из DB_FILE, включает внешние ключи, выставляет ожидание блокировки 5000 мс и создаёт notes. Объект PDO повторно используется в пределах запроса.
-2. `club_pdo` читает максимальную версию из club_migrations. При версии от 3 сразу возвращает подключение. Иначе получает блокировку записи через BEGIN IMMEDIATE и повторяет проверку.
+2. `club_pdo` читает максимальную версию из club_migrations. При версии от 5 сразу возвращает подключение. Иначе получает блокировку записи через BEGIN IMMEDIATE и повторяет проверку.
 3. Для новой базы выполняются club-catalog-schema.sql, club-schema.sql, club-seed.sql и club-catalog-seed.sql. Если club_news пуста, `club_import_news` переносит записи из news.json, сопоставляя коды категорий и пути картинок.
 4. Для версии 1 миграция v2 переносит публикации в таблицу с category_id, сохраняет идентификаторы и счётчик AUTOINCREMENT. Для новой базы используется сразу актуальная структура новостей. Версия 2 регистрируется в обоих случаях.
 5. Миграция v3 добавляет details в галерею и обновляет известные пути иллюстраций. Версия 3 записывается в той же транзакции. При исключении выполняется ROLLBACK. Повторный запуск приложения безопасен благодаря проверке версий. Самостоятельно повторять ALTER TABLE из v3 нельзя.
+
+6. Версия 4 добавляет учётные записи, товары, корзины, заказы и раздел shop. Версия 5 добавляет gallery_files и назначает изображения исходным товарам с пустым image_path.
 
 ### Таблицы и связи
 
@@ -1871,6 +2382,26 @@ echo "Успех! Картинки в базе обновлены.";
 | gallery_images | id | Ссылка на категорию, уникальный путь, необязательное поле details после v3 |
 | club_migrations | version | Применённые версии, CREATE TABLE в backend/club-db.php |
 | notes | id AUTOINCREMENT | Текст и время создания, CREATE TABLE в backend/config.php |
+
+[Миграция](backend/data/club-migrate-v4.sql) выполняется в [club_pdo](backend/club-db.php) после v3. При чистой установке регистрируются версии 2, 3, 4. Для готовой версии 3 выполняется только v4. Демо-аккаунты создаёт club_seed_users при пустой users. Все новые id — INTEGER PRIMARY KEY AUTOINCREMENT.
+
+| Таблица | Поля кроме id | Ограничения |
+|---|---|---|
+| users | login, password_hash, role, created_at | Уникальный login, admin или user |
+| products | title, description, price, kind, image_path, created_at | Цена положительная, equipment / training / rental, путь необязателен |
+| cart_items | user_id, product_id, quantity | Пара уникальна, оба FK с CASCADE, количество 1–99 на уровне API |
+| orders | user_id, status, total, created_at | FK RESTRICT, сумма от нуля, new / processing / done / cancelled |
+| order_items | order_id, product_id, title, price, quantity | FK заказа CASCADE, FK товара SET NULL, количество больше нуля |
+
+В site_sections добавлен shop с порядком 45. В версии 5 для восьми начальных позиций с пустым image_path подключены изображения из [каталога фотографий](frontend/public/images/products/). Их виды ограничены схемой. Категории новостей, галереи и маршрутов по-прежнему загружаются из categories.
+
+### Галерея и фотографии товаров
+
+[Миграция v5](backend/data/club-migrate-v5.sql) выполняется в [club-db.php](backend/club-db.php) после v4. Новая таблица gallery_files содержит gallery_id (PK, FK с ON DELETE CASCADE), token (UNIQUE), mime и content (BLOB). Статические снимки остаются в public. Содержимое загруженных файлов сохраняется вместе с базой.
+
+[AdminPage](frontend/src/components/AdminPage.jsx) передаёт файл через POST [gallery.php](backend/api/gallery.php) в формате multipart/form-data. Для замены используется ?id=. Изменение только описания выполняется прежним PUT JSON. Запись разрешена администратору. Публичный GET [photo.php](backend/api/photo.php)?key= возвращает байты фотографии. Допускаются JPEG, PNG и WebP до 8 МБ и 24 Мп, не более 12 000 пикселей по стороне.
+
+В Chrome проверены добавление WebP, редактирование текста, замена на JPEG, открытие снимка и каскадное удаление. При загрузке гостем получен 401, участником 403, при передаче текстового файла администратором 422.
 
 ### Примеры SQL в работающих обработчиках
 
@@ -1895,6 +2426,87 @@ SELECT id, path, alt_text AS altText FROM site_images ORDER BY id
 ```
 
 ### Полные схемы, начальные данные, миграции и правила доступа
+
+#### `backend/data/club-migrate-v4.sql`
+
+```sql
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    login TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL CHECK(role IN ('admin','user')),
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS products (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    price REAL NOT NULL CHECK(price > 0),
+    kind TEXT NOT NULL CHECK(kind IN ('equipment','training','rental')),
+    image_path TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS cart_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    quantity INTEGER NOT NULL CHECK(quantity > 0),
+    UNIQUE(user_id, product_id)
+);
+CREATE TABLE IF NOT EXISTS orders (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    status TEXT NOT NULL CHECK(status IN ('new','processing','done','cancelled')),
+    total REAL NOT NULL CHECK(total >= 0),
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS order_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+    product_id INTEGER REFERENCES products(id) ON DELETE SET NULL,
+    title TEXT NOT NULL,
+    price REAL NOT NULL,
+    quantity INTEGER NOT NULL CHECK(quantity > 0)
+);
+
+INSERT INTO site_sections (slug, title, sort_order)
+SELECT 'shop', 'Магазин', 45 WHERE NOT EXISTS (SELECT 1 FROM site_sections WHERE slug='shop');
+
+WITH seed(title, description, price, kind) AS (VALUES
+    ('Велошлем', 'Лёгкий шлем с вентиляцией и регулировкой обхвата для городских поездок.', 3500, 'equipment'),
+    ('Клубное джерси', 'Велофутболка с коротким рукавом и тремя карманами на спине.', 2800, 'equipment'),
+    ('Фляга', 'Мягкая фляга на 750 мл для стандартного держателя на раме.', 600, 'equipment'),
+    ('Персональная тренировка', 'Час с тренером на площадке. Разберём посадку, торможение и повороты.', 1500, 'training'),
+    ('Пакет из 5 тренировок', 'Пять занятий по часу с индивидуальным планом развития выносливости.', 6500, 'training'),
+    ('Прокат велосипеда на день', 'Городской велосипед и замок с утра до закрытия клуба.', 1200, 'rental'),
+    ('Прокат на выходные', 'Велосипед для двухдневной поездки с субботы до вечера воскресенья.', 2000, 'rental'),
+    ('Мастер-класс по обслуживанию', 'Научитесь менять камеру, смазывать цепь и настраивать тормоза.', 1800, 'training')
+)
+INSERT INTO products(title, description, price, kind, created_at)
+SELECT title, description, price, kind, date('now') FROM seed WHERE NOT EXISTS (SELECT 1 FROM products);
+```
+
+#### `backend/data/club-migrate-v5.sql`
+
+```sql
+-- Загруженная фотография хранится вместе с карточкой. Статические иллюстрации остаются в public.
+CREATE TABLE IF NOT EXISTS gallery_files (
+    gallery_id INTEGER PRIMARY KEY REFERENCES gallery_images(id) ON DELETE CASCADE,
+    token TEXT NOT NULL UNIQUE,
+    mime TEXT NOT NULL CHECK(mime IN ('image/jpeg','image/png','image/webp')),
+    content BLOB NOT NULL
+);
+
+-- Устанавливаем фотографии только для исходных товаров без своего изображения.
+UPDATE products SET image_path='/images/products/helmet.webp' WHERE title='Велошлем' AND image_path IS NULL;
+UPDATE products SET image_path='/images/products/jersey.webp' WHERE title='Клубное джерси' AND image_path IS NULL;
+UPDATE products SET image_path='/images/products/bottle.webp' WHERE title='Фляга' AND image_path IS NULL;
+UPDATE products SET image_path='/images/products/coach.webp' WHERE title='Персональная тренировка' AND image_path IS NULL;
+UPDATE products SET image_path='/images/products/group.webp' WHERE title='Пакет из 5 тренировок' AND image_path IS NULL;
+UPDATE products SET image_path='/images/products/day.webp' WHERE title='Прокат велосипеда на день' AND image_path IS NULL;
+UPDATE products SET image_path='/images/products/weekend.webp' WHERE title='Прокат на выходные' AND image_path IS NULL;
+UPDATE products SET image_path='/images/products/workshop.webp' WHERE title='Мастер-класс по обслуживанию' AND image_path IS NULL;
+```
 
 #### `backend/data/club-catalog-schema.sql`
 
@@ -2221,6 +2833,19 @@ Require all denied
 
 NewsCard выводит карточку и ссылку на публикацию. LoadStatus отображает ожидание или ошибку и при наличии обработчика предлагает повтор. Утилита formatDate меняет представление даты на ДД.ММ.ГГГГ.
 
+### Магазин и личный кабинет
+
+| Страница | Компонент | Состояние и действия |
+|---|---|---|
+| /login | LoginPage | auth.user, status, error. Начальная проверка сессии в App, повторное чтение корзины после входа |
+| /shop | ShopPage | products.items из GET, локальный фильтр kind, POST обновляет cart |
+| /cart | CartPage | cart.items и total. selectCartCount суммирует quantity. Заказ очищает срез |
+| /orders | OrdersPage | orders.items, status, error. Перед уходом список очищается |
+| /admin | AdminPage | AdminOnly, вкладки по ?tab=news, routes, gallery, products, orders. Общая форма CatalogEditor, NewsEditor и OrdersAdmin |
+| /editor/news | NewsEditor | Та же проверка AdminOnly, тот же обработчик сохранения |
+
+Четыре прежних среза news, routes, gallery, categories сохранены. Запросами управляют компоненты через Axios, редюсеры принимают результаты через dispatch. Авторизация и корзина не записываются в localStorage.
+
 ### Откуда берутся данные
 
 Базовый адрес браузера совпадает с адресом сайта. Axios получает относительные пути из `frontend/src/config.js`. Прокси описан в `frontend/vite.config.js`. Серверный fetch используется внутри JSON Server.
@@ -2235,11 +2860,632 @@ NewsCard выводит карточку и ссылку на публикаци
 
 ### Redux и локальное состояние
 
-`configureStore` объединяет четыре редюсера. Каждый createSlice задаёт начальное состояние и обработчики действий. Компонент вызывает dispatch, редюсер обновляет соответствующий срез, а useSelector подписывает компонент на выбранные данные. Для новостей начальный статус idle означает, что запрос ещё не запускался. Далее следуют loading и ready либо error. Запросы выполняются за пределами редюсеров.
+`configureStore` объединяет восемь редюсеров. Каждый createSlice задаёт начальное состояние и обработчики действий. Компонент вызывает dispatch, редюсер обновляет соответствующий срез, а useSelector подписывает компонент на выбранные данные. Для новостей начальный статус idle означает, что запрос ещё не запускался. Далее следуют loading и ready либо error. Запросы выполняются за пределами редюсеров.
 
 Через Outlet передаются sections, lastViewedId, setLastViewedId и reloadNews. Тема сохраняется под ключом veloclub-theme в localStorage. Выбранная фотография и кнопка фильтра галереи живут в GalleryPage. Параметры поиска новостей находятся в URL. После перезагрузки Redux создаётся заново.
 
 ### Точка входа и обмен данными
+
+#### `frontend/src/components/AdminPage.jsx`
+
+```jsx
+import { useEffect, useState } from 'react'
+import { NavLink, useSearchParams } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import axios from 'axios'
+import { ROUTES_URL, GALLERY_URL, PRODUCTS_URL, CART_URL } from '../config.js'
+import { selectCategoriesState } from '../features/categories/categoriesSlice.js'
+import { selectRoutesState, setRoutes } from '../features/routes/routesSlice.js'
+import { selectGalleryState, setGallery } from '../features/gallery/gallerySlice.js'
+import { selectProductsState, setProducts } from '../features/shop/productsSlice.js'
+import { setCart } from '../features/cart/cartSlice.js'
+import { kinds, money } from '../utils.js'
+import NewsEditor from './NewsEditor.jsx'
+import { OrdersAdmin } from './OrdersPage.jsx'
+import LoadStatus from './LoadStatus.jsx'
+
+const tabs = { news: 'Новости', routes: 'Маршруты', gallery: 'Галерея', products: 'Товары', orders: 'Заказы' }
+const title = ['title', 'Название', 160]
+const category = ['categoryId', 'Категория', 'select']
+const description = ['description', 'Описание', 2000]
+const catalogs = {
+  routes: {
+    url: ROUTES_URL, select: selectRoutesState, save: setRoutes,
+    fields: [title, category, ['distanceKm', 'Дистанция, км', 'number'], ['startPoint', 'Место старта', 255],
+      ['description', 'Описание', 4000], ['details', 'Подробности', 8000]],
+  },
+  gallery: {
+    url: GALLERY_URL, select: selectGalleryState, save: setGallery,
+    fields: [title, category, ['photo', 'Фотография', 'file'], description, ['details', 'Подробности', 4000, true]],
+  },
+  products: {
+    url: PRODUCTS_URL, select: selectProductsState, save: setProducts,
+    fields: [title, ['kind', 'Тип товара', 'select'], ['price', 'Цена, ₽', 'number'], description,
+      ['imagePath', 'Путь к изображению', 255, true]],
+  },
+}
+
+function PhotoPicker({ current }) {
+  const [preview, setPreview] = useState('')
+  useEffect(() => () => {
+    if (preview) URL.revokeObjectURL(preview)
+  }, [preview])
+
+  function choose(event) {
+    const input = event.target
+    const file = input.files[0]
+    const tooLarge = file && file.size > 8 * 1024 * 1024
+    input.setCustomValidity(tooLarge ? 'Выберите файл до 8 МБ' : '')
+    if (tooLarge) input.reportValidity()
+    setPreview(file && !tooLarge ? URL.createObjectURL(file) : '')
+  }
+
+  return <div>
+    <label>{current ? 'Заменить фотографию' : 'Фотография'}
+      <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required={!current}
+        aria-describedby="photo-help" onChange={choose} />
+    </label>
+    <small id="photo-help">JPEG, PNG или WebP до 8 МБ и 24 Мп. {current && 'Без нового файла сохранится прежний снимок.'}</small>
+    {(preview || current) && <img className="photo-preview" src={preview || current} alt="Предпросмотр фотографии" />}
+  </div>
+}
+
+// У трёх каталогов общий цикл редактирования, состав полей задаётся выше.
+function CatalogEditor({ tab }) {
+  const { url, select, save, fields } = catalogs[tab]
+  const resource = useSelector(select)
+  const categories = useSelector(selectCategoriesState)
+  const dispatch = useDispatch()
+  const [record, setRecord] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+
+  async function write(id, body) {
+    if (!body && !window.confirm('Удалить запись? Это действие нельзя отменить.')) return
+    setBusy(true)
+    setError('')
+    setMessage('')
+    try {
+      if (!body) await axios.delete(url, { params: { id } })
+      else if (body instanceof FormData) await axios.post(url, body, { params: { id } })
+      else if (id) await axios.put(url, body, { params: { id } })
+      else await axios.post(url, body)
+      setRecord(null)
+      setMessage(body ? 'Запись сохранена' : 'Запись удалена')
+      dispatch(save((await axios.get(url)).data))
+      if (tab === 'products') dispatch(setCart((await axios.get(CART_URL)).data))
+    } catch (e) {
+      setError(e.response?.data?.error || 'Ошибка запроса. Обновите список.')
+    } finally { setBusy(false) }
+  }
+
+  function submit(event) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    if (tab === 'gallery' && form.get('photo')?.name) {
+      write(record.id, form)
+      return
+    }
+    form.delete('photo')
+    const body = Object.fromEntries(form)
+    if (tab === 'gallery') body.path = record.path
+    for (const [key, , type] of fields) {
+      if (type === 'file') continue
+      if (type === 'number' || key === 'categoryId') body[key] = Number(body[key])
+      else body[key] = body[key].trim() || null
+    }
+    write(record.id, body)
+  }
+
+  function start(item) {
+    setRecord(item)
+    setError('')
+    setMessage('')
+  }
+
+  return <div className="editor-layout">
+    <header className="page-heading page-tools">
+      <h1>{tabs[tab]}</h1>
+      <button className="button button-green" type="button" disabled={busy || !!record} onClick={() => start({})}>Добавить</button>
+    </header>
+    <LoadStatus resource={resource} />
+    {tab !== 'products' && <LoadStatus resource={categories} />}
+    {message && <p role="status">{message}</p>}
+    {error && <p role="alert" className="status-error">{error}</p>}
+    {record && <form className="editor-form" onSubmit={submit}>
+      <h2>{record.id ? 'Редактирование' : 'Новая запись'}</h2>
+      <fieldset disabled={busy}>
+        {fields.map(([name, label, type, optional]) => {
+          if (type === 'file') return <PhotoPicker key={name} current={record.path} />
+          const props = { name, defaultValue: record[name] ?? '', required: !optional }
+          return <label key={name}>{label}{optional && ' (необязательно)'}
+            {type === 'select' ? <select {...props}>
+              <option value="">Выберите значение</option>
+              {name === 'kind' ? Object.entries(kinds).map(([key, text]) => <option key={key} value={key}>{text}</option>) :
+                categories.items.filter(item => item.scope === tab).map(item =>
+                  <option key={item.id} value={item.id}>{item.name}</option>)}
+            </select> : type === 'number' ? <input {...props} type="number" min="0.01" step="0.01" /> :
+              type > 255 ? <textarea {...props} rows={4} maxLength={type} /> :
+                <input {...props} maxLength={type} placeholder={type === 255 && name !== 'startPoint' ? '/images/… или https://…' : ''} />}
+          </label>
+        })}
+        <div className="editor-actions">
+          <button type="submit" className="button button-green">Сохранить</button>
+          <button type="button" className="button button-secondary" onClick={() => start(null)}>Отмена</button>
+        </div>
+      </fieldset>
+    </form>}
+    {!record && <ul className="editor-list">
+      {resource.items.map(item => <li className="editor-record" key={item.id}>
+        <div className="editor-record-row">
+          <div className="editor-record-info">
+            <strong>{item.title}</strong>
+            <div className="meta">{item.price ? money(item.price) : item.path || item.startPoint}</div>
+          </div>
+          <div className="editor-actions">
+            <button type="button" className="button button-secondary" disabled={busy} onClick={() => start(item)}>Изменить</button>
+            <button type="button" className="button button-danger" disabled={busy} onClick={() => write(item.id)}>Удалить</button>
+          </div>
+        </div>
+      </li>)}
+    </ul>}
+  </div>
+}
+
+export default function AdminPage({ images, saveNews, deleteNews }) {
+  const [params] = useSearchParams()
+  const tab = Object.keys(tabs).includes(params.get('tab')) ? params.get('tab') : 'news'
+  return <>
+    <nav className="catalog-filter admin-tabs" aria-label="Админ-панель">
+      {Object.entries(tabs).map(([key, label]) =>
+        <NavLink key={key} to={'/admin?tab=' + key} aria-current={key === tab ? 'page' : false}
+          className={'button ' + (key === tab ? 'button-green' : 'button-secondary')}>{label}</NavLink>)}
+    </nav>
+    {tab === 'news' ? <NewsEditor images={images} onSave={saveNews} onDelete={deleteNews} /> :
+      tab === 'orders' ? <OrdersAdmin /> : <CatalogEditor key={tab} tab={tab} />}
+  </>
+}
+```
+
+#### `frontend/src/components/CartPage.jsx`
+
+```jsx
+import { useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { Link } from 'react-router-dom'
+import axios from 'axios'
+import { CART_URL, ORDERS_URL } from '../config.js'
+import { selectCartState, setCart, clearCart } from '../features/cart/cartSlice.js'
+import { selectUser } from '../features/auth/authSlice.js'
+import { AccessDenied } from './LoginPage.jsx'
+import LoadStatus from './LoadStatus.jsx'
+import { money } from '../utils.js'
+
+export default function CartPage() {
+  const dispatch = useDispatch()
+  const cart = useSelector(selectCartState)
+  const user = useSelector(selectUser)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [order, setOrder] = useState(null)
+  if (!user) return <AccessDenied message="Войдите, чтобы увидеть корзину" />
+  if (cart.status !== 'ready') return <LoadStatus resource={cart} />
+
+  // Сервер возвращает пересчитанные суммы после каждой операции.
+  async function change(productId, quantity) {
+    setError('')
+    setBusy(true)
+    try {
+      if (!productId) {
+        const { data } = await axios.post(ORDERS_URL, {})
+        setOrder(data.id)
+        dispatch(clearCart())
+      } else {
+        const { data } = quantity
+          ? await axios.put(CART_URL, { productId, quantity })
+          : await axios.delete(CART_URL, { params: { productId } })
+        dispatch(setCart(data))
+      }
+    } catch (e) {
+      setError(e.response?.data?.error || 'Не удалось обновить корзину')
+    } finally { setBusy(false) }
+  }
+  return <>
+    <header className="page-heading"><h1>Корзина</h1></header>
+    {error && <p role="alert">{error}</p>}
+    {order && <p role="status">Заказ №{order} оформлен. <Link to="/orders">Мои заказы</Link></p>}
+    {!cart.items.length ? <>
+      <p>Корзина пуста</p><Link className="button button-green" to="/shop">В магазин</Link>
+    </> : <>
+      <ul className="editor-list cart-list">
+        {cart.items.map(({ productId, title, price, quantity, subtotal }) =>
+          <li className="content-card cart-item" key={productId}>
+            <div><h2>{title}</h2>{money(price)} за единицу</div>
+            <div className="cart-quantity" role="group" aria-label={title}>
+              <button type="button" aria-label={'Уменьшить количество ' + title} className="button button-secondary"
+                disabled={busy || quantity <= 1} onClick={() => change(productId, quantity - 1)}>−</button>
+              <strong>{quantity}</strong>
+              <button type="button" aria-label={'Увеличить количество ' + title} className="button button-secondary"
+                disabled={busy || quantity >= 99} onClick={() => change(productId, quantity + 1)}>+</button>
+            </div>
+            <strong>{money(subtotal)}</strong>
+            <button type="button" className="button button-danger" disabled={busy}
+              onClick={() => { if (window.confirm('Удалить из корзины «' + title + '»?')) change(productId) }}>Удалить</button>
+          </li>)}
+      </ul>
+      <div className="cart-total">
+        <strong>Итого {money(cart.total)}</strong>
+        <button type="button" className="button button-green" disabled={busy} onClick={() => change()}>Оформить заказ</button>
+      </div>
+    </>}
+  </>
+}
+```
+
+#### `frontend/src/components/LoginPage.jsx`
+
+```jsx
+import { useState } from 'react'
+import { Link, Navigate, useLocation } from 'react-router-dom'
+import { useSelector } from 'react-redux'
+import { selectAuthState } from '../features/auth/authSlice.js'
+import LoadStatus from './LoadStatus.jsx'
+
+export function AccessDenied({ message = 'Для входа в админ-панель нужны права администратора' }) {
+  const { pathname } = useLocation()
+  const { user, status } = useSelector(selectAuthState)
+  if (status === 'idle' || status === 'loading') return <p role="status">Проверяем вход…</p>
+  return <section className="page-heading">
+    <h1>{user ? '403 · Доступ запрещён' : 'Требуется вход'}</h1>
+    <p>{message}</p>
+    {user ? <Link to="/">На главную</Link> :
+      <Link className="button button-green" state={{ from: pathname }} to="/login">Войти</Link>}
+  </section>
+}
+
+export function AdminOnly({ children }) {
+  const auth = useSelector(selectAuthState)
+  if (auth.status !== 'ready') return <LoadStatus resource={auth} />
+  return auth.user?.role === 'admin' ? children : <AccessDenied />
+}
+
+export default function LoginPage({ login }) {
+  const auth = useSelector(selectAuthState)
+  const { state } = useLocation()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  if (auth.user) return <Navigate replace to={state?.from || '/'} />
+  async function submit(event) {
+    event.preventDefault()
+    const { username, password } = event.currentTarget.elements
+    setBusy(true)
+    try {
+      await login({ login: username.value, password: password.value })
+    } catch (e) {
+      setError(e.response?.data?.error || 'Сервис входа недоступен')
+      setBusy(false)
+    }
+  }
+  return <form className="editor-form login-form" onSubmit={submit}>
+    <h1>Вход в клуб</h1>
+    <label>Логин<input name="username" autoComplete="username" required /></label>
+    <label>Пароль<input name="password" type="password" autoComplete="current-password" required /></label>
+    {error && <p className="status-error" role="alert">{error}</p>}
+    <div className="editor-actions">
+      <button className="button button-green" disabled={busy || auth.status === 'loading'} type="submit">Войти</button>
+    </div>
+    <p className="status">Демо: admin/admin123, user/user123</p>
+  </form>
+}
+```
+
+#### `frontend/src/components/OrdersPage.jsx`
+
+```jsx
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import axios from 'axios'
+import { ORDERS_URL } from '../config.js'
+import { selectUser } from '../features/auth/authSlice.js'
+import { selectOrdersState, setOrders, setOrdersLoading, setOrdersError } from '../features/orders/ordersSlice.js'
+import { AccessDenied } from './LoginPage.jsx'
+import LoadStatus from './LoadStatus.jsx'
+import { money } from '../utils.js'
+
+const statuses = { new: 'Новый', processing: 'В работе', done: 'Выполнен', cancelled: 'Отменён' }
+
+export function OrdersAdmin() {
+  return <OrdersPage all />
+}
+
+export default function OrdersPage({ all = false }) {
+  const user = useSelector(selectUser)
+  const dispatch = useDispatch()
+  const orders = useSelector(selectOrdersState)
+  const [revision, setRevision] = useState(0)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (!user) return
+    const controller = new AbortController()
+    dispatch(setOrdersLoading())
+    axios.get(ORDERS_URL, { signal: controller.signal, params: all ? { all: 1 } : {} })
+      .then(({ data }) => dispatch(setOrders(data)))
+      .catch(e => {
+        if (!controller.signal.aborted) dispatch(setOrdersError(e.response?.data?.error || 'Заказы недоступны'))
+      })
+    return () => {
+      controller.abort()
+      dispatch(setOrders([]))
+    }
+  }, [user, dispatch, all, revision])
+
+  async function update(id, status) {
+    if (!status && !window.confirm('Удалить заказ №' + id + ' вместе с позициями?')) return
+    setBusy(true)
+    setError('')
+    try {
+      const params = { id }
+      if (status) await axios.put(ORDERS_URL, { status }, { params })
+      else await axios.delete(ORDERS_URL, { params })
+      setRevision(value => value + 1)
+    } catch (e) {
+      setError(e.response?.data?.error || 'Не удалось изменить заказ')
+    } finally { setBusy(false) }
+  }
+  if (!user) return <AccessDenied message="Войдите, чтобы увидеть свои заказы" />
+  return <>
+    <header className="page-heading page-tools">
+      <h1>{all ? 'Все заказы' : 'Мои заказы'}</h1>
+      {!all && user.role === 'admin' && <Link to="/admin?tab=orders">Все заказы</Link>}
+    </header>
+    <LoadStatus resource={orders} />
+    {error && <p role="alert">{error}</p>}
+    {orders.status === 'ready' && !orders.items.length && <p role="status">Заказов пока нет. <Link to="/shop">В магазин</Link></p>}
+    {orders.status === 'ready' && orders.items.map(order => <article key={order.id} className="content-card order-card">
+      <div className="page-tools">
+        <h2>Заказ №{order.id} · {money(order.total)}</h2>
+        <span className="badge-role">{statuses[order.status]}</span>
+      </div>
+      <div className="meta">{order.login} {new Date(order.createdAt).toLocaleString('ru-RU')}</div>
+      <ul>{order.items.map((item, index) => <li key={index}>
+        {item.title} · {item.quantity} × {money(item.price)} = {money(item.subtotal)}
+      </li>)}</ul>
+      {all && <div className="editor-actions">
+        <label>Статус <select className="theme-toggle" value={order.status} disabled={busy}
+          onChange={event => update(order.id, event.target.value)}>
+          {Object.entries(statuses).map(([code, title]) => <option key={code} value={code}>{title}</option>)}
+        </select></label>
+        <button type="button" className="button button-danger" disabled={busy} onClick={() => update(order.id)}>Удалить заказ</button>
+      </div>}
+    </article>)}
+  </>
+}
+```
+
+#### `frontend/src/components/ShopPage.jsx`
+
+```jsx
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import axios from 'axios'
+import { CART_URL } from '../config.js'
+import { selectUser } from '../features/auth/authSlice.js'
+import { selectProductsState } from '../features/shop/productsSlice.js'
+import { setCart, selectCartState } from '../features/cart/cartSlice.js'
+import LoadStatus from './LoadStatus.jsx'
+import { kinds, money } from '../utils.js'
+
+// Для новых позиций без фотографии оставляем пиктограмму раздела.
+function ProductArt({ item }) {
+  if (item.imagePath) return <img loading="lazy" className="product-art" src={item.imagePath} alt={item.title} />
+  return <div className={'product-art ' + item.kind} aria-hidden="true">
+    <svg viewBox="0 0 100 70" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      {item.kind === 'rental' && <>
+        <circle cx="23" cy="46" r="15"/><circle cx="77" cy="46" r="15"/>
+        <path d="M23 46 39 22 49 46H23M49 46 67 22H39L36 16M30 16H42M77 46 63 12H75"/>
+      </>}
+      {item.kind === 'training' && <>
+        <circle cx="50" cy="39" r="24"/><path d="M50 15V7M44 7H56M68 22 74 16M50 39 61 28M50 22V24M33 39H35M65 39H67M50 54V56"/>
+      </>}
+      {item.kind === 'equipment' && <>
+        <path d="M15 39Q18 12 51 12Q82 12 85 39L65 43 48 53H27Z M27 39H65L77 34M34 22Q46 25 48 33M54 19Q65 22 68 29M42 54 54 63 65 44"/>
+      </>}
+    </svg>
+  </div>
+}
+
+export default function ShopPage() {
+  const products = useSelector(selectProductsState)
+  const user = useSelector(selectUser)
+  const cart = useSelector(selectCartState)
+  const dispatch = useDispatch()
+  const [kind, setKind] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [notice, setNotice] = useState({})
+  const items = products.items.filter(item => !kind || item.kind === kind)
+
+  useEffect(() => {
+    if (!notice.id) return
+    const timer = setTimeout(() => setNotice({}), 4000)
+    return () => clearTimeout(timer)
+  }, [notice])
+
+  async function add(id) {
+    setBusy(true)
+    try {
+      const { data } = await axios.post(CART_URL, { productId: id, quantity: 1 })
+      dispatch(setCart(data))
+      setNotice({ id })
+    } catch (e) {
+      setNotice({ id, error: e.response?.data?.error || 'Не удалось добавить товар' })
+    } finally { setBusy(false) }
+  }
+  return <>
+    <header className="page-heading"><h1>Магазин</h1></header>
+    <div className="catalog-filter">
+      {Object.entries({ '': 'Все', ...kinds }).map(([value, name]) =>
+        <button key={value} type="button" className="button button-secondary" aria-pressed={kind === value}
+          onClick={() => setKind(value)}>{name}</button>)}
+    </div>
+    <LoadStatus resource={products} />
+    {user && notice.id && <div className="shop-notice">
+      {notice.error ? <span role="alert">{notice.error}</span> :
+        <span role="status">Добавлено · <Link to="/cart">Перейти в корзину</Link></span>}
+      <button type="button" aria-label="Закрыть уведомление" onClick={() => setNotice({})}>×</button>
+    </div>}
+    {products.status === 'ready' && !items.length && <p role="status">В этом разделе пока нет товаров.</p>}
+    <div className="tile-grid">
+      {items.map(item => <article key={item.id} className="content-card product-card">
+        <ProductArt item={item} />
+        <div className="meta">{kinds[item.kind]}</div>
+        <h2>{item.title}</h2><p>{item.description}</p>
+        <div className="product-actions">
+          <strong className="price">{money(item.price)}</strong>
+          {user ? <button type="button" disabled={busy || cart.status === 'loading'} className="button button-green"
+            onClick={() => add(item.id)}>В корзину</button> :
+            <Link className="text-link" state={{ from: '/shop' }} to="/login">Войти, чтобы купить</Link>}
+        </div>
+      </article>)}
+    </div>
+  </>
+}
+```
+
+#### `frontend/src/features/auth/authSlice.js`
+
+```js
+import { createSlice } from '@reduxjs/toolkit'
+
+const initialState = { user: null, status: 'idle', error: null }
+const slice = createSlice({
+  name: 'auth',
+  initialState,
+  reducers: {
+    setAuthLoading(state) {
+      state.status = 'loading'
+      state.error = null
+    },
+    setUser(state, action) {
+      state.user = action.payload
+      state.status = 'ready'
+      state.error = null
+    },
+    setAuthError(state, action) {
+      state.status = 'error'
+      state.error = action.payload
+    },
+    clearUser: () => ({ ...initialState, status: 'ready' }),
+  },
+})
+
+export const { setUser, setAuthLoading, setAuthError, clearUser } = slice.actions
+export const selectAuthState = state => state.auth
+export const selectUser = state => state.auth.user
+export default slice.reducer
+```
+
+#### `frontend/src/features/cart/cartSlice.js`
+
+```js
+import { createSlice } from '@reduxjs/toolkit'
+
+const initialState = { items: [], total: 0, status: 'idle', error: null }
+const slice = createSlice({
+  name: 'cart',
+  initialState,
+  reducers: {
+    setCartLoading(state) {
+      state.status = 'loading'
+      state.error = null
+    },
+    setCart(state, action) {
+      state.items = action.payload.items
+      state.total = action.payload.total
+      state.status = 'ready'
+      state.error = null
+    },
+    setCartError(state, action) {
+      state.status = 'error'
+      state.error = action.payload
+    },
+    clearCart: () => ({ ...initialState, status: 'ready' }),
+  },
+})
+
+export const { setCart, setCartLoading, setCartError, clearCart } = slice.actions
+export const selectCartState = state => state.cart
+export const selectCartCount = state => state.cart.items.reduce((sum, item) => sum + item.quantity, 0)
+export default slice.reducer
+```
+
+#### `frontend/src/features/orders/ordersSlice.js`
+
+```js
+import { createSlice } from '@reduxjs/toolkit'
+
+const initialState = { items: [], status: 'idle', error: null }
+const slice = createSlice({
+  name: 'orders',
+  initialState,
+  reducers: {
+    setOrdersLoading(state) {
+      state.status = 'loading'
+      state.error = null
+    },
+    setOrders(state, action) {
+      state.items = action.payload
+      state.status = 'ready'
+      state.error = null
+    },
+    setOrdersError(state, action) {
+      state.status = 'error'
+      state.error = action.payload
+    },
+  },
+})
+
+export const { setOrders, setOrdersLoading, setOrdersError } = slice.actions
+export const selectOrdersState = state => state.orders
+
+export default slice.reducer
+```
+
+#### `frontend/src/features/shop/productsSlice.js`
+
+```js
+import { createSlice } from '@reduxjs/toolkit'
+
+const initialState = { items: [], status: 'idle', error: null }
+const slice = createSlice({
+  name: 'products',
+  initialState,
+  reducers: {
+    setProductsLoading(state) {
+      state.status = 'loading'
+      state.error = null
+    },
+    setProducts(state, action) {
+      state.items = action.payload
+      state.status = 'ready'
+      state.error = null
+    },
+    setProductsError(state, action) {
+      state.status = 'error'
+      state.error = action.payload
+    },
+  },
+})
+
+export const { setProducts, setProductsLoading, setProductsError } = slice.actions
+export const selectProductsState = state => state.products
+
+export default slice.reducer
+```
 
 #### `frontend/index.html`
 
@@ -2299,6 +3545,17 @@ import RoutesPage from './components/RoutesPage.jsx'
 import RouteDetail from './components/RouteDetail.jsx'
 import GalleryPage from './components/GalleryPage.jsx'
 
+import { AUTH_URL, CART_URL, PRODUCTS_URL } from './config.js'
+import { selectUser, setAuthLoading, setAuthError, setUser, clearUser } from './features/auth/authSlice.js'
+import { setProducts, setProductsLoading, setProductsError } from './features/shop/productsSlice.js'
+import { setCart, setCartLoading, setCartError, clearCart } from './features/cart/cartSlice.js'
+import { setOrders } from './features/orders/ordersSlice.js'
+import LoginPage, { AdminOnly } from './components/LoginPage.jsx'
+import ShopPage from './components/ShopPage.jsx'
+import CartPage from './components/CartPage.jsx'
+import OrdersPage from './components/OrdersPage.jsx'
+import AdminPage from './components/AdminPage.jsx'
+
 const pending = { items: [], status: 'loading', error: null }
 
 // Берёт из ответа PHP сообщение для пользователя.
@@ -2314,10 +3571,49 @@ function AppRoutes() {
   const [images, setImages] = useState(pending)
   const newsWrite = useRef(false)
 
+  const user = useSelector(selectUser)
+
+  // При смене пользователя отменяем чтение корзины прежнего владельца.
+  useEffect(() => {
+    if (!user) return
+    const controller = new AbortController()
+    dispatch(setCartLoading())
+    axios.get(CART_URL, { signal: controller.signal })
+      .then(({ data }) => dispatch(setCart(data)))
+      .catch(error => {
+        if (!controller.signal.aborted) dispatch(setCartError(errorText(error)))
+      })
+    return () => controller.abort()
+  }, [dispatch, user])
+
+  async function login(fields) {
+    const { data } = await axios.post(AUTH_URL, fields)
+    dispatch(setUser(data.user))
+  }
+
+  function resetAccount() {
+    dispatch(clearUser())
+    dispatch(clearCart())
+    dispatch(setOrders([]))
+  }
+
+  async function logout() {
+    await axios.delete(AUTH_URL)
+    resetAccount()
+  }
+
   // Загружает основные списки один раз при открытии сайта.
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
+    dispatch(setAuthLoading())
+    dispatch(setProductsLoading())
+    axios.get(AUTH_URL, { signal })
+      .then(({ data }) => dispatch(setUser(data.user)))
+      .catch(error => { if (!signal.aborted) dispatch(setAuthError(errorText(error))) })
+    axios.get(PRODUCTS_URL, { signal })
+      .then(({ data }) => dispatch(setProducts(data)))
+      .catch(error => { if (!signal.aborted) dispatch(setProductsError(errorText(error))) })
     axios.get(ROUTES_URL, { signal })
       .then(({ data }) => dispatch(setRoutes(data)))
       .catch((error) => { if (!signal.aborted) dispatch(setRoutesError(errorText(error))) })
@@ -2378,7 +3674,7 @@ function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Layout sections={sections} reloadNews={reloadNews} />}>
+        <Route path="/" element={<Layout logout={logout} sections={sections} reloadNews={reloadNews} />}>
           <Route index element={<HomePage />} />
           <Route path="about" element={<SectionPage slug="about" />} />
           <Route path="news" element={<NewsList />} />
@@ -2387,7 +3683,16 @@ function AppRoutes() {
           <Route path="routes/:id" element={<RouteDetail />} />
           <Route path="gallery" element={<GalleryPage />} />
           <Route path="contacts" element={<SectionPage slug="contacts" />} />
-          <Route path="editor/news" element={<NewsEditor images={images} onSave={saveNews} onDelete={deleteNews} />} />
+          <Route path="login" element={<LoginPage login={login} />} />
+          <Route path="shop" element={<ShopPage />} />
+          <Route path="cart" element={<CartPage />} />
+          <Route path="orders" element={<OrdersPage />} />
+          <Route path="admin" element={<AdminOnly>
+            <AdminPage images={images} saveNews={saveNews} deleteNews={deleteNews} />
+          </AdminOnly>} />
+          <Route path="editor/news" element={<AdminOnly>
+            <NewsEditor images={images} onSave={saveNews} onDelete={deleteNews} />
+          </AdminOnly>} />
           <Route path="*" element={
             <section className="page-heading">
               <h1>Страница не найдена</h1>
@@ -2421,6 +3726,11 @@ export const CATEGORIES_URL = '/api/categories.php'
 export function sectionPath(slug) {
   return slug === 'home' ? '/' : '/' + slug
 }
+
+export const AUTH_URL = '/api/auth.php'
+export const PRODUCTS_URL = '/api/products.php'
+export const CART_URL = '/api/cart.php'
+export const ORDERS_URL = '/api/orders.php'
 ```
 
 #### `frontend/src/utils.js`
@@ -2431,6 +3741,9 @@ export function formatDate(iso) {
   const [year, month, day] = iso.split('-')
   return `${day}.${month}.${year}`
 }
+
+export const kinds = { equipment: 'Экипировка', training: 'Тренировки', rental: 'Прокат' }
+export const money = value => value.toLocaleString('ru-RU', { style: 'currency', currency: 'RUB', minimumFractionDigits: 0 })
 ```
 
 #### `frontend/src/app/store.js`
@@ -2442,9 +3755,14 @@ import routes from '../features/routes/routesSlice.js'
 import gallery from '../features/gallery/gallerySlice.js'
 import categories from '../features/categories/categoriesSlice.js'
 
+import auth from '../features/auth/authSlice.js'
+import products from '../features/shop/productsSlice.js'
+import cart from '../features/cart/cartSlice.js'
+import orders from '../features/orders/ordersSlice.js'
+
 // Подключает отдельный редюсер для каждого списка.
 export default configureStore({
-  reducer: { news, routes, gallery, categories },
+  reducer: { news, routes, gallery, categories, auth, products, cart, orders },
 })
 ```
 
@@ -2823,6 +4141,8 @@ import { sectionPath } from '../config.js'
 import { useSelector } from 'react-redux'
 import { selectNewsById } from '../features/news/newsSlice.js'
 import { selectRoutesById } from '../features/routes/routesSlice.js'
+import { selectUser } from '../features/auth/authSlice.js'
+import { selectCartCount } from '../features/cart/cartSlice.js'
 import LoadStatus from './LoadStatus.jsx'
 
 // Читает последнее выбранное оформление, если браузер разрешает localStorage.
@@ -2835,7 +4155,10 @@ function readTheme() {
 }
 
 // Выводит общую шапку, меню, текущую страницу и подвал.
-export default function Layout({ sections, reloadNews }) {
+export default function Layout({ sections, reloadNews, logout }) {
+  const user = useSelector(selectUser)
+  const count = useSelector(selectCartCount)
+  const [logoutError, setLogoutError] = useState(false)
   const [theme, setTheme] = useState(readTheme)
   const [lastViewedId, setLastViewedId] = useState(null)
   const { pathname } = useLocation()
@@ -2845,7 +4168,8 @@ export default function Layout({ sections, reloadNews }) {
   const activePage = sections.items.find((section) => sectionPath(section.slug) === pathname)
   const article = useSelector(selectNewsById(articleRoute?.params.id))
   const route = useSelector(selectRoutesById(routeMatch?.params.id))
-  const pageTitle = article?.title || route?.title || activePage?.title ||
+  const titles = { '/admin': 'Админ-панель', '/login': 'Вход', '/orders': 'Мои заказы', '/cart': 'Корзина' }
+  const pageTitle = titles[pathname] || article?.title || route?.title || activePage?.title ||
     (pathname === '/editor/news' ? 'Редактор новостей' : null) ||
     (articleRoute ? 'Новость' : null)
 
@@ -2895,10 +4219,23 @@ export default function Layout({ sections, reloadNews }) {
               </ul>
             ) : <LoadStatus resource={sections} pendingText="Загружаем меню…" />}
           </nav>
-          <button type="button" className="theme-toggle" aria-pressed={theme === 'dark'}
-            onClick={toggleTheme}>
-            Тёмная тема
-          </button>
+          <div className="auth-actions">
+            {user ? <>
+              <span className="badge-role">{user.login} ({user.role})</span>
+              {user.role === 'admin' && <Link className="text-link" to="/admin">Админ-панель</Link>}
+              <Link className="text-link" to="/orders">Мои заказы</Link>
+              <Link className="text-link" to="/cart">Корзина ({count})</Link>
+              <button type="button" className="theme-toggle" onClick={async () => {
+                setLogoutError(false)
+                try { await logout() } catch { setLogoutError(true) }
+              }}>Выйти</button>
+              {logoutError && <span role="alert">Ошибка выхода</span>}
+            </> : <Link className="button button-green" to="/login">Войти</Link>}
+            <button type="button" className="theme-toggle" aria-pressed={theme === 'dark'}
+              onClick={toggleTheme}>
+              Тёмная тема
+            </button>
+          </div>
         </div>
       </header>
       <main id="main-content" className="wrap main-content" tabIndex={-1}>
@@ -3259,6 +4596,7 @@ import { Link, useLocation, useOutletContext, useSearchParams } from 'react-rout
 import LoadStatus from './LoadStatus.jsx'
 import NewsCard from './NewsCard.jsx'
 import { useSelector } from 'react-redux'
+import { selectUser } from '../features/auth/authSlice.js'
 import { selectNewsById } from '../features/news/newsSlice.js'
 import useNewsLoad from '../features/news/useNewsLoad.js'
 import { selectCategoriesState } from '../features/categories/categoriesSlice.js'
@@ -3273,6 +4611,7 @@ export default function NewsList() {
   const { sections, lastViewedId, reloadNews } = useOutletContext()
   const { search } = useLocation()
   const [params, setParams] = useSearchParams()
+  const user = useSelector(selectUser)
   const news = useNewsLoad()
   const categories = useSelector(selectCategoriesState)
   const options = categories.items.filter(({ scope, id }) =>
@@ -3313,7 +4652,7 @@ export default function NewsList() {
           <h1>{section?.title ?? 'Новости и события'}</h1>
           {section && <p>{section.blocks.find(({ key }) => key === 'intro')?.body}</p>}
         </div>
-        <Link className="button button-secondary" to="/editor/news">Редактор новостей</Link>
+        {user?.role === 'admin' && <Link className="button button-secondary" to="/editor/news">Редактор новостей</Link>}
       </header>
       {viewed && (
         <p className="recent-news">Вы смотрели{' '}
@@ -3913,6 +5252,118 @@ h3 { font-size: 1.2rem; margin-bottom: 0.55rem; }
 .gallery-dialog-content p { margin: 0.65rem 0 0; }
 [data-theme="dark"] .catalog-filter .button[aria-pressed="true"] { background: #dae983; color: #182f26; }
 [data-theme="dark"] .gallery-dialog { background: #1d3128; border-color: #455b50; color: #edf3e9; }
+
+/* Аккаунт и магазин */
+.header-inner, .auth-actions, .cart-item, .cart-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+.header-inner, .cart-item { justify-content: space-between; }
+.header-inner nav { order: 3; width: 100%; }
+.header-inner .site-nav, .auth-actions .theme-toggle { margin: 0; }
+.auth-actions { font-size: 0.92rem; }
+.auth-actions .button { padding: 0.4rem 1rem; }
+.badge-role {
+  display: inline-block;
+  background: #e7efcf;
+  color: #234733;
+  padding: 0.25rem 0.7rem;
+  border-radius: 1.5rem;
+  font-weight: 600;
+}
+.login-form { max-width: 30rem; margin: 2rem auto; }
+.product-card { display: flex; flex-direction: column; gap: 0.6rem; }
+.product-card h2, .product-card .meta { margin: 0; }
+.product-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
+}
+.product-actions > :last-child { margin: 0 0 0 auto; }
+.cart-item > .button { margin: 0; }
+.shop-notice {
+  position: fixed;
+  z-index: 5;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: max-content;
+  max-width: 95vw;
+  padding: 0.65rem 1rem;
+  border-radius: 0.6rem;
+  color: #fff;
+  background: #244637;
+  box-shadow: 0 3px 18px #0003;
+}
+.shop-notice button { color: inherit; background: none; border: 0; cursor: pointer; font-size: 1.4rem; }
+.product-art {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  display: grid;
+  place-items: center;
+  border-radius: 0.45rem;
+  object-fit: cover;
+  background: #e7efcf;
+  color: #244637;
+}
+.product-art.training { background: #ffe4c3; color: #82421c; }
+.product-art.rental { background: #d7ebed; color: #1e515c; }
+.product-art svg { width: 7rem; }
+.price, .cart-total { font-size: 1.25rem; }
+.cart-total { justify-content: flex-end; margin: 1.2rem 0; }
+.cart-item, .order-card { margin-bottom: 0.85rem; overflow-wrap: anywhere; }
+.cart-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(8rem, auto) auto;
+  gap: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.cart-quantity {
+  display: grid;
+  grid-template-columns: 2.75rem 3rem 2.75rem;
+  align-items: center;
+  text-align: center;
+}
+.cart-quantity .button { margin: 0; padding: 0; height: 2.75rem; }
+.cart-item > strong { text-align: right; white-space: nowrap; }
+@media (max-width: 48rem) {
+  .cart-item { grid-template-columns: 1fr auto; gap: 0.8rem; }
+  .cart-item > div:first-child { grid-column: 1 / -1; }
+  .cart-item > button { grid-column: 1 / -1; justify-self: end; }
+}
+@media (max-width: 23rem) {
+  .cart-item { grid-template-columns: 1fr; }
+  .cart-item > strong { text-align: left; }
+  .cart-item > button { justify-self: start; }
+}
+[data-theme="dark"] .badge-role { background: #354e39; color: #dae983; }
+[data-theme="dark"] .product-art { filter: brightness(0.85); }
+[data-theme="dark"] .order-card select { background: #14221d; color: #edf3e9; }
+@media (max-width: 40rem) {
+  .auth-actions { gap: 0.55rem; }
+  .cart-total { justify-content: space-between; }
+  .login-form h1 { font-size: 2rem; }
+}
+
+.photo-preview { max-height: 16rem; margin-top: 0.6rem; border-radius: 0.45rem; object-fit: contain; }
+.editor-form input[type="file"] { max-width: 100%; }
+.editor-form input::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.45rem 0.8rem;
+  border: none;
+  border-radius: 0.3rem;
+  color: #182f26;
+  background: #dae983;
+  cursor: pointer;
+}
 ```
 
 <a id="config"></a>
@@ -4183,6 +5634,19 @@ echo "  docker compose up"
 
 ## 8. Сложные места и вопросы на защите
 
+### Авторизация, магазин и защита операций
+
+1. **Почему нельзя просто скрыть кнопку?** Запрос можно отправить отдельно. [club_require_admin](backend/club-auth.php) проверяет роль на сервере. Гость получает 401, пользователь без прав — 403.
+2. **Что клиент передаёт при следующем запросе?** Браузер передаёт cookie VELOCLUBSID на пути /. В PHP-сессии хранится user_id. [Обработчик входа](backend/api/auth.php) меняет идентификатор после проверки пароля.
+3. **Где хранятся пароли?** [Инициализация](backend/club-db.php) сохраняет хеш password_hash с PASSWORD_DEFAULT. При входе PHP вызывает password_verify. Демо-комбинации общедоступны для защиты.
+4. **Зачем одновременно SQLite и Redux?** [Сервер](backend/api/cart.php) определяет владельца и возвращает состав с суммами. [Срез корзины](frontend/src/features/cart/cartSlice.js) обновляет интерфейс и считает единицы, включая повторы.
+5. **Почему не localStorage?** Клиентское хранилище редактируется пользователем. [Layout](frontend/src/components/Layout.jsx) сохраняет в нём только тему. Роль и права определяет сервер.
+6. **Что произойдёт при двойном оформлении?** [club_checkout](backend/club-shop.php) резервирует запись через BEGIN IMMEDIATE. После первого COMMIT второй запрос обнаружит пустую корзину. При исключении выполняется откат.
+7. **Что будет при удалении товара?** [Схема v4](backend/data/club-migrate-v4.sql) удаляет его из корзин. В заказе остаются название, цена и количество, а product_id становится NULL.
+8. **Почему выбран SQLite?** База учебного стенда помещается в одном файле. Для MySQL нужны драйвер PDO, другой DSN и параметры доступа в [конфигурации](backend/config.php), перенос данных и адаптация PRAGMA, AUTOINCREMENT, UPSERT, дат и блокировок.
+9. **Чем отличаются две панели?** [AdminPage](frontend/src/components/AdminPage.jsx) работает с объектами сайта через проверяемые операции. [db.php](backend/db.php) позволяет работать непосредственно с SQL и использует отдельный вход.
+10. **Сохранилась ли схема ЛБ7?** [useNewsLoad](frontend/src/features/news/useNewsLoad.js) загружает список через JSON Server при idle. NewsDetail читает запись селектором. [NewsEditor](frontend/src/components/NewsEditor.jsx) повторно используется в админке, запись выполняет PHP.
+
 ### Почему после обновления страницы новости видна ссылка на список?
 
 В `frontend/src/components/NewsDetail.jsx` селектор selectNewsById сравнивает параметр URL с идентификатором в Redux. При прямом входе магазин пуст и статус idle. Страница предлагает перейти к списку по сценарию ЛБ7. При ready и неизвестном id показывается «Новость не найдена». Для демонстрации открыть `/news/1` в новой вкладке, перейти к списку и выбрать существующую публикацию.
@@ -4203,7 +5667,7 @@ echo "  docker compose up"
 
 ### Как устроено увеличение фотографии?
 
-В `frontend/src/components/GalleryPage.jsx` хранится photoId. Селектор selectGalleryById находит запись, а категория определяется по categoryId. Встроенный dialog показывает заголовок, изображение, описание, дополнительные сведения при наличии и ссылку на оригинал. Поле details добавляет `backend/data/club-migrate-v3.sql`. Путь к изображению хранится в SQLite, сам файл отдаёт Vite.
+В `frontend/src/components/GalleryPage.jsx` хранится photoId. Селектор selectGalleryById находит запись, а категория определяется по categoryId. Встроенный dialog показывает заголовок, изображение, описание, дополнительные сведения при наличии и ссылку на оригинал. Поле details добавляет `backend/data/club-migrate-v3.sql`. Vite отдаёт статические снимки. Пользовательские фото хранятся в SQLite и выдаются через photo.php.
 
 ### Как сохраняется поиск и есть ли пагинация?
 
@@ -4229,5 +5693,5 @@ echo "  docker compose up"
 - [x] 6. React, роутинг, компоненты, стили, Axios и Redux.
 - [x] 7. Окружение, манифесты зависимостей, запуск и сборка.
 - [x] 8. Вопросы преподавателя, места в коде и проверки на стенде.
-- [x] Все исходники проекта в заданных границах включены полностью. Всего 61 файлов с кодом, конфигурацией и текстовыми данными. Полные листинги подписаны путями. Дерево и три SQL-примера в это число не входят.
+- [x] Все исходники проекта в заданных границах включены полностью. Всего 80 файлов с кодом, конфигурацией и текстовыми данными. Полные листинги подписаны путями. Дерево и три SQL-примера в это число не входят.
 - [x] Исключены сторонние библиотеки, каталоги зависимостей и сборок, история Git, lock-файлы, бинарные ресурсы, рабочая БД и локальные данные входа. Документация и пустой маркер каталога не относятся к исходникам.

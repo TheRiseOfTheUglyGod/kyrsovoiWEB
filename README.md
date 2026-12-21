@@ -64,7 +64,7 @@ docker compose run --rm --no-deps --use-aliases -p 127.0.0.1:5173:5173 web
 
 После обновления запустите `docker compose down`, затем `docker compose up -d`, если порты свободны. Миграция выполняется автоматически при обращении к API клуба. Удалять app.db не нужно. Сохраняйте один и тот же адрес хоста во время демонстрации, поскольку localhost и 127.0.0.1 имеют разные cookie.
 
-[Контекст версии 4](COURSEWORK_CONTEXT_ADDENDUM.md) · [Абзацы для записки](PZ_CHANGES.md)
+[Полный контекст с исходниками](COURSEWORK_CONTEXT.md) · [Изменения версий 4 и 5](COURSEWORK_CONTEXT_ADDENDUM.md)
 
 ## Материалы курсовой
 
