@@ -49,7 +49,7 @@ export default function CartPage() {
         {cart.items.map(({ productId, title, price, quantity, subtotal }) =>
           <li className="content-card cart-item" key={productId}>
             <div><h2>{title}</h2>{money(price)} за единицу</div>
-            <div className="editor-actions">
+            <div className="cart-quantity" role="group" aria-label={title}>
               <button type="button" aria-label={'Уменьшить количество ' + title} className="button button-secondary"
                 disabled={busy || quantity <= 1} onClick={() => change(productId, quantity - 1)}>−</button>
               <strong>{quantity}</strong>
@@ -65,7 +65,6 @@ export default function CartPage() {
         <strong>Итого {money(cart.total)}</strong>
         <button type="button" className="button button-green" disabled={busy} onClick={() => change()}>Оформить заказ</button>
       </div>
-      <p className="meta">Учебный заказ без списания денег.</p>
     </>}
   </>
 }

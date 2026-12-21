@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import axios from 'axios'
@@ -9,9 +9,9 @@ import { setCart, selectCartState } from '../features/cart/cartSlice.js'
 import LoadStatus from './LoadStatus.jsx'
 import { kinds, money } from '../utils.js'
 
-// У начальных товаров нет фотографий. Используем собственные пиктограммы.
+// Для новых позиций без фотографии оставляем пиктограмму раздела.
 function ProductArt({ item }) {
-  if (item.imagePath) return <img className="product-art" src={item.imagePath} alt={item.title} />
+  if (item.imagePath) return <img loading="lazy" className="product-art" src={item.imagePath} alt={item.title} />
   return <div className={'product-art ' + item.kind} aria-hidden="true">
     <svg viewBox="0 0 100 70" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
       {item.kind === 'rental' && <>
@@ -38,6 +38,12 @@ export default function ShopPage() {
   const [notice, setNotice] = useState({})
   const items = products.items.filter(item => !kind || item.kind === kind)
 
+  useEffect(() => {
+    if (!notice.id) return
+    const timer = setTimeout(() => setNotice({}), 4000)
+    return () => clearTimeout(timer)
+  }, [notice])
+
   async function add(id) {
     setBusy(true)
     try {
@@ -56,20 +62,23 @@ export default function ShopPage() {
           onClick={() => setKind(value)}>{name}</button>)}
     </div>
     <LoadStatus resource={products} />
+    {user && notice.id && <div className="shop-notice">
+      {notice.error ? <span role="alert">{notice.error}</span> :
+        <span role="status">Добавлено · <Link to="/cart">Перейти в корзину</Link></span>}
+      <button type="button" aria-label="Закрыть уведомление" onClick={() => setNotice({})}>×</button>
+    </div>}
     {products.status === 'ready' && !items.length && <p role="status">В этом разделе пока нет товаров.</p>}
     <div className="tile-grid">
       {items.map(item => <article key={item.id} className="content-card product-card">
         <ProductArt item={item} />
         <div className="meta">{kinds[item.kind]}</div>
         <h2>{item.title}</h2><p>{item.description}</p>
-        <div className="editor-actions">
+        <div className="product-actions">
           <strong className="price">{money(item.price)}</strong>
           {user ? <button type="button" disabled={busy || cart.status === 'loading'} className="button button-green"
             onClick={() => add(item.id)}>В корзину</button> :
             <Link className="text-link" state={{ from: '/shop' }} to="/login">Войти, чтобы купить</Link>}
         </div>
-        {user && notice.id === item.id && (notice.error ? <p role="alert">{notice.error}</p> :
-          <p role="status">Добавлено · <Link to="/cart">Перейти в корзину</Link></p>)}
       </article>)}
     </div>
   </>
