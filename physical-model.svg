@@ -1,0 +1,738 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1480" viewBox="0 0 2200 1480">
+  <defs>
+    <style>
+      .font-ui { font-family: "Segoe UI", "Liberation Sans", Arial, sans-serif; }
+      .font-mono { font-family: "Consolas", "DejaVu Sans Mono", "Courier New", monospace; }
+      .title { font-size: 22px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 13px; fill: #4b5563; }
+      .group-title { font-size: 12.5px; font-weight: 700; fill: #374151; letter-spacing: 0.4px; }
+      .tbl-name { font-size: 13.5px; font-weight: 700; fill: #111827; }
+      .col-key { font-size: 9.5px; font-weight: 700; fill: #1f2937; }
+      .col-key-fk { font-size: 9.5px; font-weight: 700; fill: #374151; }
+      .col-name { font-size: 12px; fill: #111827; }
+      .col-name-pk { font-size: 12px; font-weight: 700; fill: #111827; }
+      .col-type { font-size: 11px; fill: #374151; }
+      .col-flag { font-size: 10px; fill: #4b5563; }
+      .tbl-note { font-size: 10px; fill: #4b5563; }
+      .rel-badge { font-size: 9px; font-weight: 600; fill: #374151; letter-spacing: 0.2px; }
+      .legend-title { font-size: 13px; font-weight: 700; fill: #111827; }
+      .legend-head { font-size: 11px; font-weight: 700; fill: #374151; }
+      .legend-text { font-size: 11.5px; fill: #1f2937; }
+      .legend-sub { font-size: 10.5px; fill: #4b5563; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="2200" height="1480" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="42" y="42" class="font-ui title">Физическая модель базы данных проекта «Велоклуб» (SQLite)</text>
+  <text x="42" y="65" class="font-ui subtitle">Схема app.db после миграции v5 · 14 предметных таблиц · 14 связей (внешних ключей) · нотация Crow’s Foot (IE) · PRAGMA foreign_keys = ON</text>
+  <line x1="40" y1="78" x2="2160" y2="78" stroke="#d1d5db" stroke-width="1"/>
+
+  <!-- Domain Group 1 -->
+  <rect x="40" y="96" width="2120" height="718" rx="4" fill="#fafafa" stroke="#d1d5db" stroke-width="1.1"/>
+  <rect x="40" y="96" width="2120" height="28" rx="4" fill="#f1f5f9" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="40" y="114" width="2120" height="10" fill="#f1f5f9"/>
+  <line x1="40" y1="124" x2="2160" y2="124" stroke="#d1d5db" stroke-width="1"/>
+  <text x="56" y="115" class="font-ui group-title">1. СТРУКТУРА САЙТА, НОВОСТИ, КАТЕГОРИИ И МЕДИАКАТАЛОГИ (9 ТАБЛИЦ)</text>
+
+  <!-- Domain Group 2 -->
+  <rect x="40" y="836" width="1420" height="606" rx="4" fill="#fafafa" stroke="#d1d5db" stroke-width="1.1"/>
+  <rect x="40" y="836" width="1420" height="28" rx="4" fill="#f1f5f9" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="40" y="854" width="1420" height="10" fill="#f1f5f9"/>
+  <line x1="40" y1="864" x2="1460" y2="864" stroke="#d1d5db" stroke-width="1"/>
+  <text x="56" y="855" class="font-ui group-title">2. ПОЛЬЗОВАТЕЛИ, КОРЗИНА И ЗАКАЗЫ (5 ТАБЛИЦ)</text>
+
+  <!-- Relationships -->
+  <polyline points="475.0,193.5 416.0,193.5 416.0,216.5 370.0,216.5" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="468.0" y1="200.0" x2="468.0" y2="187.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="463.0" y1="200.0" x2="463.0" y2="187.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="359.0" y1="216.5" x2="370.0" y2="223.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="359.0" y1="216.5" x2="370.0" y2="210.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="359.0" y1="216.5" x2="370.0" y2="216.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="353.0" cy="216.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="531.0,274.0 531.0,355.0 448.0,355.0 448.0,498.5 370.0,498.5" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="537.5" y1="281.0" x2="524.5" y2="281.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="537.5" y1="286.0" x2="524.5" y2="286.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="359.0" y1="498.5" x2="370.0" y2="505.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="359.0" y1="498.5" x2="370.0" y2="492.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="359.0" y1="498.5" x2="370.0" y2="498.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="353.0" cy="498.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="475.0,583.5 422.0,583.5 422.0,521.5 370.0,521.5" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="468.0" y1="590.0" x2="468.0" y2="577.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="463.0" y1="590.0" x2="463.0" y2="577.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="359.0" y1="521.5" x2="370.0" y2="528.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="359.0" y1="521.5" x2="370.0" y2="515.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="359.0" y1="521.5" x2="370.0" y2="521.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="353.0" cy="521.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="770.0,193.5 832.0,193.5 832.0,216.5 895.0,216.5" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="777.0" y1="187.0" x2="777.0" y2="200.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="782.0" y1="187.0" x2="782.0" y2="200.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="906.0" y1="216.5" x2="895.0" y2="210.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="906.0" y1="216.5" x2="895.0" y2="223.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="906.0" y1="216.5" x2="895.0" y2="216.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="912.0" cy="216.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="770.0,583.5 832.0,583.5 832.0,239.5 895.0,239.5" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="777.0" y1="577.0" x2="777.0" y2="590.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="786.5" cy="583.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="906.0" y1="239.5" x2="895.0" y2="233.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="906.0" y1="239.5" x2="895.0" y2="246.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="906.0" y1="239.5" x2="895.0" y2="239.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="912.0" cy="239.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="1375.0,308.5 1312.0,308.5 1312.0,308.5 1250.0,308.5" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="1368.0" y1="315.0" x2="1368.0" y2="302.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1363.0" y1="315.0" x2="1363.0" y2="302.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1239.0" y1="308.5" x2="1250.0" y2="315.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1239.0" y1="308.5" x2="1250.0" y2="302.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1239.0" y1="308.5" x2="1250.0" y2="308.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="1233.0" cy="308.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="1529.0,265.0 1529.0,206.5 1785.0,206.5" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="1522.5" y1="258.0" x2="1535.5" y2="258.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1522.5" y1="253.0" x2="1535.5" y2="253.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1796.0" y1="206.5" x2="1785.0" y2="200.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1796.0" y1="206.5" x2="1785.0" y2="213.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1796.0" y1="206.5" x2="1785.0" y2="206.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="1802.0" cy="206.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="1655.0,308.5 1720.0,308.5 1720.0,454.5 1785.0,454.5" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="1662.0" y1="302.0" x2="1662.0" y2="315.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1667.0" y1="302.0" x2="1667.0" y2="315.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1796.0" y1="454.5" x2="1785.0" y2="448.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1796.0" y1="454.5" x2="1785.0" y2="461.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1796.0" y1="454.5" x2="1785.0" y2="454.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="1802.0" cy="454.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="1957.5,558.0 1957.5,645.0" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="1964.0" y1="565.0" x2="1951.0" y2="565.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1964.0" y1="570.0" x2="1951.0" y2="570.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1964.0" y1="652.0" x2="1951.0" y2="652.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="1957.5" cy="661.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="299.0,1045.0 299.0,961.5 535.0,961.5" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="292.5" y1="1038.0" x2="305.5" y2="1038.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="292.5" y1="1033.0" x2="305.5" y2="1033.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="546.0" y1="961.5" x2="535.0" y2="955.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="546.0" y1="961.5" x2="535.0" y2="968.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="546.0" y1="961.5" x2="535.0" y2="961.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="552.0" cy="961.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="390.0,1088.5 462.0,1088.5 462.0,1251.5 535.0,1251.5" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="397.0" y1="1082.0" x2="397.0" y2="1095.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="402.0" y1="1082.0" x2="402.0" y2="1095.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="546.0" y1="1251.5" x2="535.0" y2="1245.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="546.0" y1="1251.5" x2="535.0" y2="1258.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="546.0" y1="1251.5" x2="535.0" y2="1251.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="552.0" cy="1251.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="900.0,938.5 972.0,938.5 972.0,961.5 1045.0,961.5" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="907.0" y1="932.0" x2="907.0" y2="945.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="912.0" y1="932.0" x2="912.0" y2="945.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1056.0" y1="961.5" x2="1045.0" y2="955.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1056.0" y1="961.5" x2="1045.0" y2="968.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1056.0" y1="961.5" x2="1045.0" y2="961.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="1062.0" cy="961.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="1045.0,1218.5 972.0,1218.5 972.0,1274.5 900.0,1274.5" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="1038.0" y1="1225.0" x2="1038.0" y2="1212.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1033.0" y1="1225.0" x2="1033.0" y2="1212.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="889.0" y1="1274.5" x2="900.0" y2="1281.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="889.0" y1="1274.5" x2="900.0" y2="1268.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="889.0" y1="1274.5" x2="900.0" y2="1274.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="883.0" cy="1274.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <polyline points="1225.0,1175.0 1225.0,1092.0" fill="none" stroke="#334155" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<line x1="1218.5" y1="1168.0" x2="1231.5" y2="1168.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="1225.0" cy="1158.5" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="1225.0" y1="1081.0" x2="1218.5" y2="1092.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1225.0" y1="1081.0" x2="1231.5" y2="1092.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1225.0" y1="1081.0" x2="1225.0" y2="1092.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="1225.0" cy="1075.0" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <!-- Tables -->
+  <rect x="67" y="152" width="305" height="197" rx="2" fill="#e5e7eb"/>
+  <rect x="65" y="150" width="305" height="197" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="65" y="150" width="305" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="66" y="176" width="303" height="6" fill="#e5e7eb"/>
+  <line x1="65" y1="182" x2="370" y2="182" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="217.5" y="171" text-anchor="middle" class="font-mono tbl-name">section_texts</text>
+  <line x1="115" y1="182" x2="115" y2="320" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="65.8" y="182.5" width="303.4" height="22" fill="#f8fafc"/>
+  <text x="90.0" y="197.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="123" y="197.5" class="font-mono col-name-pk">id</text>
+  <text x="244" y="197.5" class="font-mono col-type">INTEGER</text>
+  <text x="363" y="197.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="65" y1="205" x2="370" y2="205" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="90.0" y="220.5" text-anchor="middle" class="font-mono col-key-fk">FK, UQ</text>
+  <text x="123" y="220.5" class="font-mono col-name">section_id</text>
+  <text x="244" y="220.5" class="font-mono col-type">INTEGER</text>
+  <text x="363" y="220.5" text-anchor="end" class="font-mono col-flag">NN, UQ1</text>
+  <line x1="65" y1="228" x2="370" y2="228" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="90.0" y="243.5" text-anchor="middle" class="font-mono col-key-fk">UQ</text>
+  <text x="123" y="243.5" class="font-mono col-name">block_key</text>
+  <text x="244" y="243.5" class="font-mono col-type">TEXT</text>
+  <text x="363" y="243.5" text-anchor="end" class="font-mono col-flag">NN, UQ1</text>
+  <line x1="65" y1="251" x2="370" y2="251" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="123" y="266.5" class="font-mono col-name">title</text>
+  <text x="244" y="266.5" class="font-mono col-type">TEXT</text>
+  <text x="363" y="266.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="65" y1="274" x2="370" y2="274" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="123" y="289.5" class="font-mono col-name">body</text>
+  <text x="244" y="289.5" class="font-mono col-type">TEXT</text>
+  <text x="363" y="289.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="65" y1="297" x2="370" y2="297" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="123" y="312.5" class="font-mono col-name">sort_order</text>
+  <text x="244" y="312.5" class="font-mono col-type">INTEGER</text>
+  <text x="363" y="312.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <rect x="65.8" y="320" width="303.4" height="26.2" fill="#f9fafb"/>
+  <line x1="65" y1="320" x2="370" y2="320" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="73" y="337" class="font-mono tbl-note">UQ1: UNIQUE (section_id, block_key)</text>
+  <rect x="67" y="457" width="305" height="151" rx="2" fill="#e5e7eb"/>
+  <rect x="65" y="455" width="305" height="151" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="65" y="455" width="305" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="66" y="481" width="303" height="6" fill="#e5e7eb"/>
+  <line x1="65" y1="487" x2="370" y2="487" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="217.5" y="476" text-anchor="middle" class="font-mono tbl-name">section_images</text>
+  <line x1="115" y1="487" x2="115" y2="579" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="65.8" y="487.5" width="303.4" height="22" fill="#f8fafc"/>
+  <text x="90.0" y="502.5" text-anchor="middle" class="font-mono col-key">PK, FK</text>
+  <text x="123" y="502.5" class="font-mono col-name-pk">section_id</text>
+  <text x="244" y="502.5" class="font-mono col-type">INTEGER</text>
+  <text x="363" y="502.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="65" y1="510" x2="370" y2="510" stroke="#f3f4f6" stroke-width="0.9"/>
+  <rect x="65.8" y="510.5" width="303.4" height="22" fill="#f8fafc"/>
+  <text x="90.0" y="525.5" text-anchor="middle" class="font-mono col-key">PK, FK</text>
+  <text x="123" y="525.5" class="font-mono col-name-pk">image_id</text>
+  <text x="244" y="525.5" class="font-mono col-type">INTEGER</text>
+  <text x="363" y="525.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="65" y1="533" x2="370" y2="533" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="123" y="548.5" class="font-mono col-name">caption</text>
+  <text x="244" y="548.5" class="font-mono col-type">TEXT</text>
+  <text x="363" y="548.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="65" y1="556" x2="370" y2="556" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="123" y="571.5" class="font-mono col-name">sort_order</text>
+  <text x="244" y="571.5" class="font-mono col-type">INTEGER</text>
+  <text x="363" y="571.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <rect x="65.8" y="579" width="303.4" height="26.2" fill="#f9fafb"/>
+  <line x1="65" y1="579" x2="370" y2="579" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="73" y="596" class="font-mono tbl-note">PK (section_id, image_id)</text>
+  <rect x="477" y="152" width="295" height="124" rx="2" fill="#e5e7eb"/>
+  <rect x="475" y="150" width="295" height="124" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="475" y="150" width="295" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="476" y="176" width="293" height="6" fill="#e5e7eb"/>
+  <line x1="475" y1="182" x2="770" y2="182" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="622.5" y="171" text-anchor="middle" class="font-mono tbl-name">site_sections</text>
+  <line x1="525" y1="182" x2="525" y2="274" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="475.8" y="182.5" width="293.4" height="22" fill="#f8fafc"/>
+  <text x="500.0" y="197.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="533" y="197.5" class="font-mono col-name-pk">id</text>
+  <text x="644" y="197.5" class="font-mono col-type">INTEGER</text>
+  <text x="763" y="197.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="475" y1="205" x2="770" y2="205" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="500.0" y="220.5" text-anchor="middle" class="font-mono col-key-fk">UQ</text>
+  <text x="533" y="220.5" class="font-mono col-name">slug</text>
+  <text x="644" y="220.5" class="font-mono col-type">TEXT</text>
+  <text x="763" y="220.5" text-anchor="end" class="font-mono col-flag">NN, UQ</text>
+  <line x1="475" y1="228" x2="770" y2="228" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="533" y="243.5" class="font-mono col-name">title</text>
+  <text x="644" y="243.5" class="font-mono col-type">TEXT</text>
+  <text x="763" y="243.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="475" y1="251" x2="770" y2="251" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="533" y="266.5" class="font-mono col-name">sort_order</text>
+  <text x="644" y="266.5" class="font-mono col-type">INTEGER</text>
+  <text x="763" y="266.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <rect x="477" y="542" width="295" height="101" rx="2" fill="#e5e7eb"/>
+  <rect x="475" y="540" width="295" height="101" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="475" y="540" width="295" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="476" y="566" width="293" height="6" fill="#e5e7eb"/>
+  <line x1="475" y1="572" x2="770" y2="572" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="622.5" y="561" text-anchor="middle" class="font-mono tbl-name">site_images</text>
+  <line x1="525" y1="572" x2="525" y2="641" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="475.8" y="572.5" width="293.4" height="22" fill="#f8fafc"/>
+  <text x="500.0" y="587.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="533" y="587.5" class="font-mono col-name-pk">id</text>
+  <text x="644" y="587.5" class="font-mono col-type">INTEGER</text>
+  <text x="763" y="587.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="475" y1="595" x2="770" y2="595" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="500.0" y="610.5" text-anchor="middle" class="font-mono col-key-fk">UQ</text>
+  <text x="533" y="610.5" class="font-mono col-name">path</text>
+  <text x="644" y="610.5" class="font-mono col-type">TEXT</text>
+  <text x="763" y="610.5" text-anchor="end" class="font-mono col-flag">NN, UQ</text>
+  <line x1="475" y1="618" x2="770" y2="618" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="533" y="633.5" class="font-mono col-name">alt_text</text>
+  <text x="644" y="633.5" class="font-mono col-type">TEXT</text>
+  <text x="763" y="633.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <rect x="897" y="152" width="355" height="258" rx="2" fill="#e5e7eb"/>
+  <rect x="895" y="150" width="355" height="258" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="895" y="150" width="355" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="896" y="176" width="353" height="6" fill="#e5e7eb"/>
+  <line x1="895" y1="182" x2="1250" y2="182" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="1072.5" y="171" text-anchor="middle" class="font-mono tbl-name">club_news</text>
+  <line x1="945" y1="182" x2="945" y2="366" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="895.8" y="182.5" width="353.4" height="22" fill="#f8fafc"/>
+  <text x="920.0" y="197.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="953" y="197.5" class="font-mono col-name-pk">id</text>
+  <text x="1124" y="197.5" class="font-mono col-type">INTEGER</text>
+  <text x="1243" y="197.5" text-anchor="end" class="font-mono col-flag">NN, AI</text>
+  <line x1="895" y1="205" x2="1250" y2="205" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="920.0" y="220.5" text-anchor="middle" class="font-mono col-key-fk">FK</text>
+  <text x="953" y="220.5" class="font-mono col-name">section_id</text>
+  <text x="1124" y="220.5" class="font-mono col-type">INTEGER</text>
+  <text x="1243" y="220.5" text-anchor="end" class="font-mono col-flag">NN, IDX</text>
+  <line x1="895" y1="228" x2="1250" y2="228" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="920.0" y="243.5" text-anchor="middle" class="font-mono col-key-fk">FK</text>
+  <text x="953" y="243.5" class="font-mono col-name">image_id</text>
+  <text x="1124" y="243.5" class="font-mono col-type">INTEGER</text>
+  <text x="1243" y="243.5" text-anchor="end" class="font-mono col-flag">NULL</text>
+  <line x1="895" y1="251" x2="1250" y2="251" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="953" y="266.5" class="font-mono col-name">title</text>
+  <text x="1124" y="266.5" class="font-mono col-type">TEXT</text>
+  <text x="1243" y="266.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="895" y1="274" x2="1250" y2="274" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="953" y="289.5" class="font-mono col-name">news_date</text>
+  <text x="1124" y="289.5" class="font-mono col-type">TEXT</text>
+  <text x="1243" y="289.5" text-anchor="end" class="font-mono col-flag">NN, IDX</text>
+  <line x1="895" y1="297" x2="1250" y2="297" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="920.0" y="312.5" text-anchor="middle" class="font-mono col-key-fk">FK</text>
+  <text x="953" y="312.5" class="font-mono col-name">category_id</text>
+  <text x="1124" y="312.5" class="font-mono col-type">INTEGER</text>
+  <text x="1243" y="312.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="895" y1="320" x2="1250" y2="320" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="953" y="335.5" class="font-mono col-name">short_text</text>
+  <text x="1124" y="335.5" class="font-mono col-type">TEXT</text>
+  <text x="1243" y="335.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="895" y1="343" x2="1250" y2="343" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="953" y="358.5" class="font-mono col-name">full_text</text>
+  <text x="1124" y="358.5" class="font-mono col-type">TEXT</text>
+  <text x="1243" y="358.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <rect x="895.8" y="366" width="353.4" height="41.2" fill="#f9fafb"/>
+  <line x1="895" y1="366" x2="1250" y2="366" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="903" y="383" class="font-mono tbl-note">IDX club_news_section_date:</text>
+  <text x="903" y="398" class="font-mono tbl-note">  (section_id, news_date DESC, id DESC)</text>
+  <rect x="1377" y="267" width="280" height="151" rx="2" fill="#e5e7eb"/>
+  <rect x="1375" y="265" width="280" height="151" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="1375" y="265" width="280" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="1376" y="291" width="278" height="6" fill="#e5e7eb"/>
+  <line x1="1375" y1="297" x2="1655" y2="297" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="1515.0" y="286" text-anchor="middle" class="font-mono tbl-name">categories</text>
+  <line x1="1425" y1="297" x2="1425" y2="389" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="1375.8" y="297.5" width="278.4" height="22" fill="#f8fafc"/>
+  <text x="1400.0" y="312.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="1433" y="312.5" class="font-mono col-name-pk">id</text>
+  <text x="1529" y="312.5" class="font-mono col-type">INTEGER</text>
+  <text x="1648" y="312.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1375" y1="320" x2="1655" y2="320" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1433" y="335.5" class="font-mono col-name">name</text>
+  <text x="1529" y="335.5" class="font-mono col-type">TEXT</text>
+  <text x="1648" y="335.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1375" y1="343" x2="1655" y2="343" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1400.0" y="358.5" text-anchor="middle" class="font-mono col-key-fk">UQ</text>
+  <text x="1433" y="358.5" class="font-mono col-name">scope</text>
+  <text x="1529" y="358.5" class="font-mono col-type">TEXT</text>
+  <text x="1648" y="358.5" text-anchor="end" class="font-mono col-flag">NULL, UQ1</text>
+  <line x1="1375" y1="366" x2="1655" y2="366" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1400.0" y="381.5" text-anchor="middle" class="font-mono col-key-fk">UQ</text>
+  <text x="1433" y="381.5" class="font-mono col-name">code</text>
+  <text x="1529" y="381.5" class="font-mono col-type">TEXT</text>
+  <text x="1648" y="381.5" text-anchor="end" class="font-mono col-flag">NULL, UQ1</text>
+  <rect x="1375.8" y="389" width="278.4" height="26.2" fill="#f9fafb"/>
+  <line x1="1375" y1="389" x2="1655" y2="389" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1383" y="406" class="font-mono tbl-note">UQ1: UNIQUE (scope, code)</text>
+  <rect x="1787" y="142" width="345" height="220" rx="2" fill="#e5e7eb"/>
+  <rect x="1785" y="140" width="345" height="220" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="1785" y="140" width="345" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="1786" y="166" width="343" height="6" fill="#e5e7eb"/>
+  <line x1="1785" y1="172" x2="2130" y2="172" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="1957.5" y="161" text-anchor="middle" class="font-mono tbl-name">club_routes</text>
+  <line x1="1835" y1="172" x2="1835" y2="333" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="1785.8" y="172.5" width="343.4" height="22" fill="#f8fafc"/>
+  <text x="1810.0" y="187.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="1843" y="187.5" class="font-mono col-name-pk">id</text>
+  <text x="2004" y="187.5" class="font-mono col-type">INTEGER</text>
+  <text x="2123" y="187.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1785" y1="195" x2="2130" y2="195" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1810.0" y="210.5" text-anchor="middle" class="font-mono col-key-fk">FK</text>
+  <text x="1843" y="210.5" class="font-mono col-name">category_id</text>
+  <text x="2004" y="210.5" class="font-mono col-type">INTEGER</text>
+  <text x="2123" y="210.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1785" y1="218" x2="2130" y2="218" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1843" y="233.5" class="font-mono col-name">title</text>
+  <text x="2004" y="233.5" class="font-mono col-type">TEXT</text>
+  <text x="2123" y="233.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1785" y1="241" x2="2130" y2="241" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1843" y="256.5" class="font-mono col-name">distance_km</text>
+  <text x="2004" y="256.5" class="font-mono col-type">REAL</text>
+  <text x="2123" y="256.5" text-anchor="end" class="font-mono col-flag">NN, CHK</text>
+  <line x1="1785" y1="264" x2="2130" y2="264" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1843" y="279.5" class="font-mono col-name">start_point</text>
+  <text x="2004" y="279.5" class="font-mono col-type">TEXT</text>
+  <text x="2123" y="279.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1785" y1="287" x2="2130" y2="287" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1843" y="302.5" class="font-mono col-name">description</text>
+  <text x="2004" y="302.5" class="font-mono col-type">TEXT</text>
+  <text x="2123" y="302.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1785" y1="310" x2="2130" y2="310" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1843" y="325.5" class="font-mono col-name">details</text>
+  <text x="2004" y="325.5" class="font-mono col-type">TEXT</text>
+  <text x="2123" y="325.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <rect x="1785.8" y="333" width="343.4" height="26.2" fill="#f9fafb"/>
+  <line x1="1785" y1="333" x2="2130" y2="333" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1793" y="350" class="font-mono tbl-note">CHK: distance_km &gt; 0</text>
+  <rect x="1787" y="390" width="345" height="170" rx="2" fill="#e5e7eb"/>
+  <rect x="1785" y="388" width="345" height="170" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="1785" y="388" width="345" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="1786" y="414" width="343" height="6" fill="#e5e7eb"/>
+  <line x1="1785" y1="420" x2="2130" y2="420" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="1957.5" y="409" text-anchor="middle" class="font-mono tbl-name">gallery_images</text>
+  <line x1="1835" y1="420" x2="1835" y2="558" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="1785.8" y="420.5" width="343.4" height="22" fill="#f8fafc"/>
+  <text x="1810.0" y="435.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="1843" y="435.5" class="font-mono col-name-pk">id</text>
+  <text x="2004" y="435.5" class="font-mono col-type">INTEGER</text>
+  <text x="2123" y="435.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1785" y1="443" x2="2130" y2="443" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1810.0" y="458.5" text-anchor="middle" class="font-mono col-key-fk">FK</text>
+  <text x="1843" y="458.5" class="font-mono col-name">category_id</text>
+  <text x="2004" y="458.5" class="font-mono col-type">INTEGER</text>
+  <text x="2123" y="458.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1785" y1="466" x2="2130" y2="466" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1843" y="481.5" class="font-mono col-name">title</text>
+  <text x="2004" y="481.5" class="font-mono col-type">TEXT</text>
+  <text x="2123" y="481.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1785" y1="489" x2="2130" y2="489" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1810.0" y="504.5" text-anchor="middle" class="font-mono col-key-fk">UQ</text>
+  <text x="1843" y="504.5" class="font-mono col-name">path</text>
+  <text x="2004" y="504.5" class="font-mono col-type">TEXT</text>
+  <text x="2123" y="504.5" text-anchor="end" class="font-mono col-flag">NN, UQ</text>
+  <line x1="1785" y1="512" x2="2130" y2="512" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1843" y="527.5" class="font-mono col-name">description</text>
+  <text x="2004" y="527.5" class="font-mono col-type">TEXT</text>
+  <text x="2123" y="527.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1785" y1="535" x2="2130" y2="535" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1843" y="550.5" class="font-mono col-name">details</text>
+  <text x="2004" y="550.5" class="font-mono col-type">TEXT</text>
+  <text x="2123" y="550.5" text-anchor="end" class="font-mono col-flag">NULL</text>
+  <rect x="1787" y="647" width="345" height="151" rx="2" fill="#e5e7eb"/>
+  <rect x="1785" y="645" width="345" height="151" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="1785" y="645" width="345" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="1786" y="671" width="343" height="6" fill="#e5e7eb"/>
+  <line x1="1785" y1="677" x2="2130" y2="677" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="1957.5" y="666" text-anchor="middle" class="font-mono tbl-name">gallery_files</text>
+  <line x1="1835" y1="677" x2="1835" y2="769" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="1785.8" y="677.5" width="343.4" height="22" fill="#f8fafc"/>
+  <text x="1810.0" y="692.5" text-anchor="middle" class="font-mono col-key">PK, FK</text>
+  <text x="1843" y="692.5" class="font-mono col-name-pk">gallery_id</text>
+  <text x="2004" y="692.5" class="font-mono col-type">INTEGER</text>
+  <text x="2123" y="692.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1785" y1="700" x2="2130" y2="700" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1810.0" y="715.5" text-anchor="middle" class="font-mono col-key-fk">UQ</text>
+  <text x="1843" y="715.5" class="font-mono col-name">token</text>
+  <text x="2004" y="715.5" class="font-mono col-type">TEXT</text>
+  <text x="2123" y="715.5" text-anchor="end" class="font-mono col-flag">NN, UQ</text>
+  <line x1="1785" y1="723" x2="2130" y2="723" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1843" y="738.5" class="font-mono col-name">mime</text>
+  <text x="2004" y="738.5" class="font-mono col-type">TEXT</text>
+  <text x="2123" y="738.5" text-anchor="end" class="font-mono col-flag">NN, CHK</text>
+  <line x1="1785" y1="746" x2="2130" y2="746" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1843" y="761.5" class="font-mono col-name">content</text>
+  <text x="2004" y="761.5" class="font-mono col-type">BLOB</text>
+  <text x="2123" y="761.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <rect x="1785.8" y="769" width="343.4" height="26.2" fill="#f9fafb"/>
+  <line x1="1785" y1="769" x2="2130" y2="769" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1793" y="786" class="font-mono tbl-note">CHK: mime IN (&#x27;image/jpeg&#x27;,&#x27;image/png&#x27;,&#x27;image/webp&#x27;)</text>
+  <rect x="67" y="1047" width="325" height="174" rx="2" fill="#e5e7eb"/>
+  <rect x="65" y="1045" width="325" height="174" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="65" y="1045" width="325" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="66" y="1071" width="323" height="6" fill="#e5e7eb"/>
+  <line x1="65" y1="1077" x2="390" y2="1077" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="227.5" y="1066" text-anchor="middle" class="font-mono tbl-name">users</text>
+  <line x1="115" y1="1077" x2="115" y2="1192" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="65.8" y="1077.5" width="323.4" height="22" fill="#f8fafc"/>
+  <text x="90.0" y="1092.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="123" y="1092.5" class="font-mono col-name-pk">id</text>
+  <text x="264" y="1092.5" class="font-mono col-type">INTEGER</text>
+  <text x="383" y="1092.5" text-anchor="end" class="font-mono col-flag">NN, AI</text>
+  <line x1="65" y1="1100" x2="390" y2="1100" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="90.0" y="1115.5" text-anchor="middle" class="font-mono col-key-fk">UQ</text>
+  <text x="123" y="1115.5" class="font-mono col-name">login</text>
+  <text x="264" y="1115.5" class="font-mono col-type">TEXT</text>
+  <text x="383" y="1115.5" text-anchor="end" class="font-mono col-flag">NN, UQ</text>
+  <line x1="65" y1="1123" x2="390" y2="1123" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="123" y="1138.5" class="font-mono col-name">password_hash</text>
+  <text x="264" y="1138.5" class="font-mono col-type">TEXT</text>
+  <text x="383" y="1138.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="65" y1="1146" x2="390" y2="1146" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="123" y="1161.5" class="font-mono col-name">role</text>
+  <text x="264" y="1161.5" class="font-mono col-type">TEXT</text>
+  <text x="383" y="1161.5" text-anchor="end" class="font-mono col-flag">NN, CHK</text>
+  <line x1="65" y1="1169" x2="390" y2="1169" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="123" y="1184.5" class="font-mono col-name">created_at</text>
+  <text x="264" y="1184.5" class="font-mono col-type">TEXT</text>
+  <text x="383" y="1184.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <rect x="65.8" y="1192" width="323.4" height="26.2" fill="#f9fafb"/>
+  <line x1="65" y1="1192" x2="390" y2="1192" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="73" y="1209" class="font-mono tbl-note">CHK: role IN (&#x27;admin&#x27;, &#x27;user&#x27;)</text>
+  <rect x="537" y="897" width="365" height="189" rx="2" fill="#e5e7eb"/>
+  <rect x="535" y="895" width="365" height="189" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="535" y="895" width="365" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="536" y="921" width="363" height="6" fill="#e5e7eb"/>
+  <line x1="535" y1="927" x2="900" y2="927" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="717.5" y="916" text-anchor="middle" class="font-mono tbl-name">orders</text>
+  <line x1="585" y1="927" x2="585" y2="1042" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="535.8" y="927.5" width="363.4" height="22" fill="#f8fafc"/>
+  <text x="560.0" y="942.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="593" y="942.5" class="font-mono col-name-pk">id</text>
+  <text x="774" y="942.5" class="font-mono col-type">INTEGER</text>
+  <text x="893" y="942.5" text-anchor="end" class="font-mono col-flag">NN, AI</text>
+  <line x1="535" y1="950" x2="900" y2="950" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="560.0" y="965.5" text-anchor="middle" class="font-mono col-key-fk">FK</text>
+  <text x="593" y="965.5" class="font-mono col-name">user_id</text>
+  <text x="774" y="965.5" class="font-mono col-type">INTEGER</text>
+  <text x="893" y="965.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="535" y1="973" x2="900" y2="973" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="593" y="988.5" class="font-mono col-name">status</text>
+  <text x="774" y="988.5" class="font-mono col-type">TEXT</text>
+  <text x="893" y="988.5" text-anchor="end" class="font-mono col-flag">NN, CHK</text>
+  <line x1="535" y1="996" x2="900" y2="996" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="593" y="1011.5" class="font-mono col-name">total</text>
+  <text x="774" y="1011.5" class="font-mono col-type">REAL</text>
+  <text x="893" y="1011.5" text-anchor="end" class="font-mono col-flag">NN, CHK</text>
+  <line x1="535" y1="1019" x2="900" y2="1019" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="593" y="1034.5" class="font-mono col-name">created_at</text>
+  <text x="774" y="1034.5" class="font-mono col-type">TEXT</text>
+  <text x="893" y="1034.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <rect x="535.8" y="1042" width="363.4" height="41.2" fill="#f9fafb"/>
+  <line x1="535" y1="1042" x2="900" y2="1042" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="543" y="1059" class="font-mono tbl-note">CHK: status IN (&#x27;new&#x27;,&#x27;processing&#x27;,&#x27;done&#x27;,&#x27;cancelled&#x27;)</text>
+  <text x="543" y="1074" class="font-mono tbl-note">CHK: total &gt;= 0</text>
+  <rect x="537" y="1187" width="365" height="166" rx="2" fill="#e5e7eb"/>
+  <rect x="535" y="1185" width="365" height="166" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="535" y="1185" width="365" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="536" y="1211" width="363" height="6" fill="#e5e7eb"/>
+  <line x1="535" y1="1217" x2="900" y2="1217" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="717.5" y="1206" text-anchor="middle" class="font-mono tbl-name">cart_items</text>
+  <line x1="585" y1="1217" x2="585" y2="1309" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="535.8" y="1217.5" width="363.4" height="22" fill="#f8fafc"/>
+  <text x="560.0" y="1232.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="593" y="1232.5" class="font-mono col-name-pk">id</text>
+  <text x="774" y="1232.5" class="font-mono col-type">INTEGER</text>
+  <text x="893" y="1232.5" text-anchor="end" class="font-mono col-flag">NN, AI</text>
+  <line x1="535" y1="1240" x2="900" y2="1240" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="560.0" y="1255.5" text-anchor="middle" class="font-mono col-key-fk">FK, UQ</text>
+  <text x="593" y="1255.5" class="font-mono col-name">user_id</text>
+  <text x="774" y="1255.5" class="font-mono col-type">INTEGER</text>
+  <text x="893" y="1255.5" text-anchor="end" class="font-mono col-flag">NN, UQ1</text>
+  <line x1="535" y1="1263" x2="900" y2="1263" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="560.0" y="1278.5" text-anchor="middle" class="font-mono col-key-fk">FK, UQ</text>
+  <text x="593" y="1278.5" class="font-mono col-name">product_id</text>
+  <text x="774" y="1278.5" class="font-mono col-type">INTEGER</text>
+  <text x="893" y="1278.5" text-anchor="end" class="font-mono col-flag">NN, UQ1</text>
+  <line x1="535" y1="1286" x2="900" y2="1286" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="593" y="1301.5" class="font-mono col-name">quantity</text>
+  <text x="774" y="1301.5" class="font-mono col-type">INTEGER</text>
+  <text x="893" y="1301.5" text-anchor="end" class="font-mono col-flag">NN, CHK</text>
+  <rect x="535.8" y="1309" width="363.4" height="41.2" fill="#f9fafb"/>
+  <line x1="535" y1="1309" x2="900" y2="1309" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="543" y="1326" class="font-mono tbl-note">UQ1: UNIQUE (user_id, product_id)</text>
+  <text x="543" y="1341" class="font-mono tbl-note">CHK: quantity &gt; 0</text>
+  <rect x="1047" y="897" width="360" height="197" rx="2" fill="#e5e7eb"/>
+  <rect x="1045" y="895" width="360" height="197" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="1045" y="895" width="360" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="1046" y="921" width="358" height="6" fill="#e5e7eb"/>
+  <line x1="1045" y1="927" x2="1405" y2="927" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="1225.0" y="916" text-anchor="middle" class="font-mono tbl-name">order_items</text>
+  <line x1="1095" y1="927" x2="1095" y2="1065" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="1045.8" y="927.5" width="358.4" height="22" fill="#f8fafc"/>
+  <text x="1070.0" y="942.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="1103" y="942.5" class="font-mono col-name-pk">id</text>
+  <text x="1279" y="942.5" class="font-mono col-type">INTEGER</text>
+  <text x="1398" y="942.5" text-anchor="end" class="font-mono col-flag">NN, AI</text>
+  <line x1="1045" y1="950" x2="1405" y2="950" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1070.0" y="965.5" text-anchor="middle" class="font-mono col-key-fk">FK</text>
+  <text x="1103" y="965.5" class="font-mono col-name">order_id</text>
+  <text x="1279" y="965.5" class="font-mono col-type">INTEGER</text>
+  <text x="1398" y="965.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1045" y1="973" x2="1405" y2="973" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1070.0" y="988.5" text-anchor="middle" class="font-mono col-key-fk">FK</text>
+  <text x="1103" y="988.5" class="font-mono col-name">product_id</text>
+  <text x="1279" y="988.5" class="font-mono col-type">INTEGER</text>
+  <text x="1398" y="988.5" text-anchor="end" class="font-mono col-flag">NULL</text>
+  <line x1="1045" y1="996" x2="1405" y2="996" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1103" y="1011.5" class="font-mono col-name">title</text>
+  <text x="1279" y="1011.5" class="font-mono col-type">TEXT</text>
+  <text x="1398" y="1011.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1045" y1="1019" x2="1405" y2="1019" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1103" y="1034.5" class="font-mono col-name">price</text>
+  <text x="1279" y="1034.5" class="font-mono col-type">REAL</text>
+  <text x="1398" y="1034.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1045" y1="1042" x2="1405" y2="1042" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1103" y="1057.5" class="font-mono col-name">quantity</text>
+  <text x="1279" y="1057.5" class="font-mono col-type">INTEGER</text>
+  <text x="1398" y="1057.5" text-anchor="end" class="font-mono col-flag">NN, CHK</text>
+  <rect x="1045.8" y="1065" width="358.4" height="26.2" fill="#f9fafb"/>
+  <line x1="1045" y1="1065" x2="1405" y2="1065" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1053" y="1082" class="font-mono tbl-note">CHK: quantity &gt; 0</text>
+  <rect x="1047" y="1177" width="360" height="235" rx="2" fill="#e5e7eb"/>
+  <rect x="1045" y="1175" width="360" height="235" rx="2" fill="#ffffff" stroke="#1f2937" stroke-width="1.35"/>
+  <rect x="1045" y="1175" width="360" height="32" rx="2" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.2"/>
+  <rect x="1046" y="1201" width="358" height="6" fill="#e5e7eb"/>
+  <line x1="1045" y1="1207" x2="1405" y2="1207" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="1225.0" y="1196" text-anchor="middle" class="font-mono tbl-name">products</text>
+  <line x1="1095" y1="1207" x2="1095" y2="1368" stroke="#e5e7eb" stroke-width="0.9"/>
+  <rect x="1045.8" y="1207.5" width="358.4" height="22" fill="#f8fafc"/>
+  <text x="1070.0" y="1222.5" text-anchor="middle" class="font-mono col-key">PK</text>
+  <text x="1103" y="1222.5" class="font-mono col-name-pk">id</text>
+  <text x="1279" y="1222.5" class="font-mono col-type">INTEGER</text>
+  <text x="1398" y="1222.5" text-anchor="end" class="font-mono col-flag">NN, AI</text>
+  <line x1="1045" y1="1230" x2="1405" y2="1230" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1103" y="1245.5" class="font-mono col-name">title</text>
+  <text x="1279" y="1245.5" class="font-mono col-type">TEXT</text>
+  <text x="1398" y="1245.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1045" y1="1253" x2="1405" y2="1253" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1103" y="1268.5" class="font-mono col-name">description</text>
+  <text x="1279" y="1268.5" class="font-mono col-type">TEXT</text>
+  <text x="1398" y="1268.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <line x1="1045" y1="1276" x2="1405" y2="1276" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1103" y="1291.5" class="font-mono col-name">price</text>
+  <text x="1279" y="1291.5" class="font-mono col-type">REAL</text>
+  <text x="1398" y="1291.5" text-anchor="end" class="font-mono col-flag">NN, CHK</text>
+  <line x1="1045" y1="1299" x2="1405" y2="1299" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1103" y="1314.5" class="font-mono col-name">kind</text>
+  <text x="1279" y="1314.5" class="font-mono col-type">TEXT</text>
+  <text x="1398" y="1314.5" text-anchor="end" class="font-mono col-flag">NN, CHK</text>
+  <line x1="1045" y1="1322" x2="1405" y2="1322" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1103" y="1337.5" class="font-mono col-name">image_path</text>
+  <text x="1279" y="1337.5" class="font-mono col-type">TEXT</text>
+  <text x="1398" y="1337.5" text-anchor="end" class="font-mono col-flag">NULL</text>
+  <line x1="1045" y1="1345" x2="1405" y2="1345" stroke="#f3f4f6" stroke-width="0.9"/>
+  <text x="1103" y="1360.5" class="font-mono col-name">created_at</text>
+  <text x="1279" y="1360.5" class="font-mono col-type">TEXT</text>
+  <text x="1398" y="1360.5" text-anchor="end" class="font-mono col-flag">NN</text>
+  <rect x="1045.8" y="1368" width="358.4" height="41.2" fill="#f9fafb"/>
+  <line x1="1045" y1="1368" x2="1405" y2="1368" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1053" y="1385" class="font-mono tbl-note">CHK: price &gt; 0</text>
+  <text x="1053" y="1400" class="font-mono tbl-note">CHK: kind IN (&#x27;equipment&#x27;,&#x27;training&#x27;,&#x27;rental&#x27;)</text>
+  <!-- Relationship ON DELETE badges -->
+  <rect x="387.6" y="197.5" width="56.8" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="416.0" y="208.2" text-anchor="middle" class="font-mono rel-badge">CASCADE</text>
+  <rect x="419.6" y="407.5" width="56.8" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="448.0" y="418.2" text-anchor="middle" class="font-mono rel-badge">CASCADE</text>
+  <rect x="393.6" y="545.0" width="56.8" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="422.0" y="555.7" text-anchor="middle" class="font-mono rel-badge">CASCADE</text>
+  <rect x="800.4" y="174.5" width="63.2" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="832.0" y="185.2" text-anchor="middle" class="font-mono rel-badge">RESTRICT</text>
+  <rect x="800.4" y="397.5" width="63.2" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="832.0" y="408.2" text-anchor="middle" class="font-mono rel-badge">SET NULL</text>
+  <rect x="1277.2" y="301.0" width="69.6" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="1312.0" y="311.7" text-anchor="middle" class="font-mono rel-badge">NO ACTION</text>
+  <rect x="1622.2" y="199.0" width="69.6" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="1657.0" y="209.7" text-anchor="middle" class="font-mono rel-badge">NO ACTION</text>
+  <rect x="1685.2" y="374.0" width="69.6" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="1720.0" y="384.7" text-anchor="middle" class="font-mono rel-badge">NO ACTION</text>
+  <rect x="1929.1" y="594.0" width="56.8" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="1957.5" y="604.7" text-anchor="middle" class="font-mono rel-badge">CASCADE</text>
+  <rect x="385.4" y="954.0" width="63.2" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="417.0" y="964.7" text-anchor="middle" class="font-mono rel-badge">RESTRICT</text>
+  <rect x="433.6" y="1162.5" width="56.8" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="462.0" y="1173.2" text-anchor="middle" class="font-mono rel-badge">CASCADE</text>
+  <rect x="943.6" y="942.5" width="56.8" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="972.0" y="953.2" text-anchor="middle" class="font-mono rel-badge">CASCADE</text>
+  <rect x="943.6" y="1239.0" width="56.8" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="972.0" y="1249.7" text-anchor="middle" class="font-mono rel-badge">CASCADE</text>
+  <rect x="1193.4" y="1126.0" width="63.2" height="15" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="0.9"/>
+  <text x="1225.0" y="1136.7" text-anchor="middle" class="font-mono rel-badge">SET NULL</text>
+
+  <!-- Legend -->
+  <rect x="1485" y="836" width="675" height="606" rx="4" fill="#fafafa" stroke="#d1d5db" stroke-width="1.1"/>
+  <rect x="1485" y="836" width="675" height="28" rx="4" fill="#f1f5f9" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="1485" y="854" width="675" height="10" fill="#f1f5f9"/>
+  <line x1="1485" y1="864" x2="2160" y2="864" stroke="#d1d5db" stroke-width="1"/>
+  <text x="1501" y="855" class="font-ui group-title">3. УСЛОВНЫЕ ОБОЗНАЧЕНИЯ И ПРИМЕЧАНИЯ</text>
+
+  <!-- Column 1: Keys & constraints -->
+  <text x="1505" y="894" class="font-ui legend-head">Обозначения столбцов</text>
+  <line x1="1505" y1="901" x2="1810" y2="901" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="1505" y="924" class="font-mono legend-text" font-weight="700">PK</text>
+  <text x="1557" y="924" class="font-ui legend-text">Первичный ключ (PRIMARY KEY)</text>
+
+  <text x="1505" y="948" class="font-mono legend-text" font-weight="700">FK</text>
+  <text x="1557" y="948" class="font-ui legend-text">Внешний ключ (FOREIGN KEY)</text>
+
+  <text x="1505" y="972" class="font-mono legend-text" font-weight="700">UQ</text>
+  <text x="1557" y="972" class="font-ui legend-text">Уникальное поле (UNIQUE)</text>
+
+  <text x="1505" y="996" class="font-mono legend-text" font-weight="700">UQ1</text>
+  <text x="1557" y="996" class="font-ui legend-text">Часть составного индекса UNIQUE</text>
+
+  <text x="1505" y="1020" class="font-mono legend-text" font-weight="700">NN</text>
+  <text x="1557" y="1020" class="font-ui legend-text">Обязательное поле (NOT NULL)</text>
+
+  <text x="1505" y="1044" class="font-mono legend-text" font-weight="700">NULL</text>
+  <text x="1557" y="1044" class="font-ui legend-text">Допускает пустое значение</text>
+
+  <text x="1505" y="1068" class="font-mono legend-text" font-weight="700">AI</text>
+  <text x="1557" y="1068" class="font-ui legend-text">AUTOINCREMENT (счётчик SQLite)</text>
+
+  <text x="1505" y="1092" class="font-mono legend-text" font-weight="700">CHK</text>
+  <text x="1557" y="1092" class="font-ui legend-text">Проверка условия (CHECK)</text>
+
+  <text x="1505" y="1116" class="font-mono legend-text" font-weight="700">IDX</text>
+  <text x="1557" y="1116" class="font-ui legend-text">Поле в составе индекса</text>
+
+  <!-- Column 2: Relationships & Crow's foot -->
+  <text x="1840" y="894" class="font-ui legend-head">Связи и кардинальность (Crow’s Foot)</text>
+  <line x1="1840" y1="901" x2="2140" y2="901" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- Identifying solid -->
+  <line x1="1840" y1="924" x2="1910" y2="924" stroke="#111827" stroke-width="1.6"/>
+  <text x="1923" y="928" class="font-ui legend-text">Идентифицирующая (FK ⊂ PK)</text>
+
+  <!-- Non-identifying dashed -->
+  <line x1="1840" y1="952" x2="1910" y2="952" stroke="#334155" stroke-width="1.35" stroke-dasharray="6,4"/>
+  <text x="1923" y="956" class="font-ui legend-text">Неидентифицирующая связь</text>
+
+  <!-- Exactly one -->
+  <line x1="1840" y1="984" x2="1910" y2="984" stroke="#1f2937" stroke-width="1.4"/>
+  <line x1="1847.0" y1="977.5" x2="1847.0" y2="990.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1852.0" y1="977.5" x2="1852.0" y2="990.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="1923" y="988" class="font-ui legend-text">Ровно одна запись (1)</text>
+
+  <!-- Zero or one -->
+  <line x1="1840" y1="1016" x2="1910" y2="1016" stroke="#1f2937" stroke-width="1.4"/>
+  <line x1="1847.0" y1="1009.5" x2="1847.0" y2="1022.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="1856.5" cy="1016.0" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="1923" y="1020" class="font-ui legend-text">Ноль или одна запись (0..1)</text>
+
+  <!-- Zero or many -->
+  <line x1="1840" y1="1048" x2="1910" y2="1048" stroke="#1f2937" stroke-width="1.4"/>
+  <line x1="1851.0" y1="1048.0" x2="1840.0" y2="1041.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1851.0" y1="1048.0" x2="1840.0" y2="1054.5" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="1851.0" y1="1048.0" x2="1840.0" y2="1048.0" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="1857.0" cy="1048.0" r="4.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="1923" y="1052" class="font-ui legend-text">Ноль или много записей (0..N)</text>
+
+  <!-- ON DELETE rules -->
+  <text x="1840" y="1088" class="font-ui legend-head">Правила ON DELETE (подписи на связях)</text>
+  <line x1="1840" y1="1095" x2="2140" y2="1095" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="1840" y="1116" class="font-mono legend-sub" font-weight="700">CASCADE</text>
+  <text x="1923" y="1116" class="font-ui legend-sub">удалить зависимые строки</text>
+  <text x="1840" y="1136" class="font-mono legend-sub" font-weight="700">RESTRICT</text>
+  <text x="1923" y="1136" class="font-ui legend-sub">запретить удаление родителя</text>
+  <text x="1840" y="1156" class="font-mono legend-sub" font-weight="700">SET NULL</text>
+  <text x="1923" y="1156" class="font-ui legend-sub">обнулить ссылку (FK → NULL)</text>
+  <text x="1840" y="1176" class="font-mono legend-sub" font-weight="700">NO ACTION</text>
+  <text x="1923" y="1176" class="font-ui legend-sub">ограничение по умолчанию</text>
+
+  <!-- Architectural notes -->
+  <line x1="1505" y1="1204" x2="2140" y2="1204" stroke="#d1d5db" stroke-width="1"/>
+  <text x="1505" y="1230" class="font-ui legend-head">Архитектурные примечания к физической схеме</text>
+
+  <text x="1505" y="1256" class="font-ui legend-sub">• Изображения в gallery_files вынесены в отдельную таблицу (1:0..1), чтобы не хранить BLOB</text>
+  <text x="1515" y="1272" class="font-ui legend-sub">в основной таблице карточек gallery_images; статические файлы остаются в public/images.</text>
+
+  <text x="1505" y="1296" class="font-ui legend-sub">• При удалении товара (products) позиции в cart_items удаляются каскадно, а в order_items</text>
+  <text x="1515" y="1312" class="font-ui legend-sub">product_id становится NULL: снимок полей title и price сохраняет историю заказа.</text>
+
+  <text x="1505" y="1336" class="font-ui legend-sub">• Таблица categories едина для news, routes и gallery (разделение по полю scope).</text>
+  <text x="1515" y="1352" class="font-ui legend-sub">Позиции магазина (products) используют собственный тип kind с ограничением CHECK.</text>
+
+  <text x="1505" y="1376" class="font-ui legend-sub">• Даты (news_date, created_at) хранятся в формате TEXT (ISO 8601). Целостность внешних</text>
+  <text x="1515" y="1392" class="font-ui legend-sub">ключей включена на соединении PDO директивой PRAGMA foreign_keys = ON.</text>
+
+  <text x="1505" y="1418" class="font-ui legend-sub" fill="#6b7280">Примечание: служебные таблицы club_migrations и notes (базовый шаблон) на схеме не показаны.</text>
+
+</svg>
